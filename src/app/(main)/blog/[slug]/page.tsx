@@ -7,6 +7,8 @@ import { pageMetadata, toPlainText, articleJsonLd, breadcrumbJsonLd } from '@/li
 import { JsonLd } from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/prisma';
 import { htmlToText } from '@/components/admin/RichEditor/utils/htmlToText';
+import { renderBlogHtml } from '@/lib/blog-content';
+import 'katex/dist/katex.min.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -218,7 +220,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {/* Excerpt */}
             {post.excerpt && (
-                <div className="text-body-lg mb-6 font-medium" style={{ color: 'var(--color-muted-foreground)' }} dangerouslySetInnerHTML={{ __html: post.excerpt }} />
+                <div className="text-body-lg mb-6 font-medium" style={{ color: 'var(--color-muted-foreground)' }} dangerouslySetInnerHTML={{ __html: renderBlogHtml(post.excerpt) }} />
             )}
 
             {/* Author row */}
@@ -248,7 +250,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               className="max-w-none rich-content prose"
               style={{ fontFamily: 'var(--font-secondary)', lineHeight: 1.85 }}
             >
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <div dangerouslySetInnerHTML={{ __html: renderBlogHtml(post.content) }} />
             </div>
 
             {/* Tags */}

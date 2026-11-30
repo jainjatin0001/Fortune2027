@@ -1,26 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin, unauthorized, forbidden, badRequest } from '@/lib/auth';
+import { badRequest } from '@/lib/auth';
+import { withAdmin, blogApiError } from '../errors';
 import { prisma } from '@/lib/prisma';
 import { pingIndexNow } from '@/lib/indexnow';
-
-async function withAdmin() {
-  try {
-    return await requireAdmin();
-  } catch (e) {
-    if (e instanceof Error && e.message === 'UNAUTHORIZED') throw { status: 401 };
-    if (e instanceof Error && e.message === 'FORBIDDEN') throw { status: 403 };
-    throw e;
-  }
-}
-
-function authError(e: unknown): NextResponse | null {
-  if (e && typeof e === 'object' && 'status' in e) {
-    const err = e as { status: number };
-    if (err.status === 401) return unauthorized();
-    if (err.status === 403) return forbidden();
-  }
-  return null;
-}
 
 export async function PATCH(
   req: NextRequest,
@@ -48,7 +30,7 @@ export async function PATCH(
     if (post.isPublished || 'isPublished' in data) pingIndexNow(`/blog/${post.slug}`, '/blog');
     return NextResponse.json({ post });
   } catch (e) {
-    return authError(e) ?? NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return blogApiError(e, 'update post');
   }
 }
 
@@ -65,6 +47,6 @@ export async function DELETE(
     if (post.isPublished) pingIndexNow(`/blog/${post.slug}`, '/blog');
     return NextResponse.json({ deleted: true });
   } catch (e) {
-    return authError(e) ?? NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return blogApiError(e, 'delete post');
   }
 }

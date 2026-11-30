@@ -3,32 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Clock, ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
+import { articlesHref, formatPostDate as formatDate, getCategoryMeta, readTimeMin } from '@/lib/blog';
 
 export const metadata: Metadata = pageMetadata({ title: 'Blog: SAT, ACT, AP & College Admissions Guides', path: '/blog', description: 'Digital SAT strategies, ACT tips, AP study guides, coding tutorials and US college admissions advice for students and parents from the Delta Tutors team.' });
-
-function readTimeMin(content: string) {
-  return Math.max(1, Math.round(content.split(/\s+/).length / 200));
-}
-
-function formatDate(date: Date | null) {
-  if (!date) return '';
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-const categoryMeta: Record<string, { badge: string; gradient: string; lightBg: string }> = {
-  'SAT Prep':     { badge: 'badge-sat',    gradient: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)', lightBg: '#dbeafe' },
-  'ACT Prep':     { badge: 'badge-act',    gradient: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)', lightBg: '#d1fae5' },
-  'AP Exams':     { badge: 'badge-ap',     gradient: 'linear-gradient(135deg, #7c2d12 0%, #f97316 100%)', lightBg: '#ffedd5' },
-  'Coding':       { badge: 'badge-coding', gradient: 'linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%)', lightBg: '#ede9fe' },
-  'College Prep': { badge: 'badge-hs',     gradient: 'linear-gradient(135deg, #0f766e 0%, #06b6d4 100%)', lightBg: '#cffafe' },
-  'Study Tips':   { badge: 'badge-act',    gradient: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)', lightBg: '#d1fae5' },
-};
-const defaultMeta = { badge: 'badge-hs', gradient: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0891b2 100%)', lightBg: '#dbeafe' };
-
-function getCategoryMeta(name: string) {
-  return categoryMeta[name] ?? defaultMeta;
-}
-
 
 type Post = {
   id: string;
@@ -151,7 +128,7 @@ export default async function BlogPage({
                 <h2 className="text-heading-3" style={{ color: 'var(--color-foreground)' }}>Featured Articles</h2>
                 <div className="mt-1.5 h-0.5 w-10 rounded-full" style={{ background: 'var(--color-accent)' }} />
               </div>
-              <Link href="/blog" className="flex items-center gap-0.5 text-sm font-semibold hover:gap-1 transition-all"
+              <Link href={articlesHref({ topic: category, featured: true })} className="flex items-center gap-0.5 text-sm font-semibold hover:gap-1 transition-all"
                 style={{ color: 'var(--color-accent)' }}>
                 View all featured <ChevronRight className="w-4 h-4" />
               </Link>
@@ -257,7 +234,7 @@ export default async function BlogPage({
                 <h2 className="text-heading-3" style={{ color: 'var(--color-foreground)' }}>Recent Posts</h2>
                 <div className="mt-1.5 h-0.5 w-10 rounded-full" style={{ background: 'var(--color-accent)' }} />
               </div>
-              <Link href="/blog" className="flex items-center gap-0.5 text-sm font-semibold hover:gap-1 transition-all"
+              <Link href={articlesHref({ topic: category })} className="flex items-center gap-0.5 text-sm font-semibold hover:gap-1 transition-all"
                 style={{ color: 'var(--color-accent)' }}>
                 View all posts <ChevronRight className="w-4 h-4" />
               </Link>
