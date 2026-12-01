@@ -7,6 +7,7 @@ import { MicrosoftClarity } from '@/components/analytics/MicrosoftClarity';
 import { APP_NAME, APP_DESCRIPTION, APP_URL } from '@/constants';
 import { SITE_TAGLINE, LOGO_PATH, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { fontVariables } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -58,14 +59,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" className={fontVariables} suppressHydrationWarning>
         <head />
         <body>
           <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
           <GoogleAnalytics />
           <MicrosoftClarity />
           <ThemeProvider>
-            <NextTopLoader color="#2563eb" height={3} showSpinner={false} />
+            <NextTopLoader color="#b68235" height={3} showSpinner={false} />
             {children}
           </ThemeProvider>
         </body>

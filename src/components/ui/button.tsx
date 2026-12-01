@@ -20,12 +20,24 @@ const buttonVariants = cva(
         ghost:
           "text-[var(--color-foreground)] hover:bg-[var(--color-muted)]",
         link: "text-[var(--color-primary)] underline-offset-4 hover:underline",
+        // Public site (Classical): transparent with a 1px border, never filled.
+        // Text uses accent-700 so small labels pass contrast on the cream background.
+        sitePrimary:
+          "rounded-[4px] border border-accent bg-transparent font-heading font-semibold text-accent-700 shadow-none hover:bg-accent/12 active:bg-accent/22 focus-visible:ring-0",
+        siteSecondary:
+          "rounded-[4px] border border-divider bg-transparent font-heading font-semibold text-text shadow-none hover:bg-text/7 active:bg-text/14 focus-visible:ring-0",
+        siteGhost:
+          "rounded-[4px] bg-transparent font-heading font-semibold text-accent-700 shadow-none hover:bg-accent/10 active:bg-accent/18 focus-visible:ring-0",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-lg px-3.5",
         lg: "h-11 rounded-lg px-8",
         icon: "h-10 w-10",
+        // Public site sizes (use with the site* variants)
+        siteSm: "h-auto px-4 py-2 text-[15px] leading-[1.2]",
+        site: "h-auto px-5 py-3 text-base leading-[1.2]",
+        siteLg: "h-auto px-[22px] py-[14px] text-[17px] leading-[1.2]",
       },
     },
     defaultVariants: {

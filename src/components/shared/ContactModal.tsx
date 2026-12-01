@@ -1,12 +1,14 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { CheckCircle, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { SITE_FIELD_CLASS } from '@/components/site/fieldClass';
+import { FormError } from '@/components/site/FormError';
+import { ROUTES } from '@/constants';
 
 /** Copy + email subject for each place the contact pop-up is used. */
 const PRESETS = {
@@ -76,7 +78,8 @@ export function ContactModal({ open, onOpenChange, defaultCourse = '', preset = 
   const copy = PRESETS[preset];
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md p-6 sm:p-8">
+      {/* site-tokens: the dialog portals outside .site, so it needs the public-site tokens itself */}
+      <DialogContent className="site-tokens max-w-md rounded-[7px] border-divider bg-bg p-6 shadow-lg sm:p-8">
         <ContactForm copy={copy} defaultCourse={defaultCourse} onDone={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
@@ -106,7 +109,7 @@ function ContactForm({
     setStatus('loading');
     setErrorMsg('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(ROUTES.api.contact, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -131,20 +134,10 @@ function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="text-center py-4" role="status">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-          style={{ background: 'var(--color-success-light, #dcfce7)' }}
-        >
-          <CheckCircle className="h-7 w-7" style={{ color: 'var(--color-success, #16a34a)' }} aria-hidden />
-        </div>
-        <DialogTitle className="text-xl font-bold mb-2" style={{ color: 'var(--color-foreground)' }}>
-          {copy.successTitle}
-        </DialogTitle>
-        <DialogDescription className="text-sm mb-6" style={{ color: 'var(--color-muted-foreground)' }}>
-          {copy.success}
-        </DialogDescription>
-        <Button className="w-full font-semibold text-white" style={{ background: 'var(--gradient-primary)' }} onClick={onDone}>
+      <div className="py-2" role="status">
+        <DialogTitle className="mb-2 font-heading text-[28px] font-normal">{copy.successTitle}</DialogTitle>
+        <DialogDescription className="mb-6 text-[15px] text-neutral-700">{copy.success}</DialogDescription>
+        <Button variant="sitePrimary" size="site" className="w-full" onClick={onDone}>
           Close
         </Button>
       </div>
@@ -155,64 +148,46 @@ function ContactForm({
 
   return (
     <>
-      <div className="flex items-center gap-3 mb-6 pr-8">
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'var(--color-primary-light)' }}
-        >
-          <MessageCircle className="h-5 w-5" style={{ color: 'var(--color-accent)' }} aria-hidden />
-        </div>
-        <div>
-          <DialogTitle className="text-lg font-bold" style={{ color: 'var(--color-foreground)' }}>
-            {copy.title}
-          </DialogTitle>
-          <DialogDescription className="text-xs mt-1" style={{ color: 'var(--color-muted-foreground)' }}>
-            {copy.description}
-          </DialogDescription>
-        </div>
+      <div className="mb-6 pr-8">
+        <DialogTitle className="font-heading text-[30px] font-normal leading-tight">{copy.title}</DialogTitle>
+        <DialogDescription className="mt-1 text-sm text-neutral-700">{copy.description}</DialogDescription>
       </div>
 
       {status === 'error' && (
-        <div
-          role="alert"
-          className="mb-4 px-4 py-3 rounded-lg text-sm border"
-          style={{ background: 'var(--color-danger-light, #fee2e2)', color: 'var(--color-danger, #dc2626)', borderColor: 'var(--color-danger, #dc2626)' }}
-        >
-          {errorMsg}
-        </div>
+        <FormError className="mb-4">{errorMsg}</FormError>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4" aria-busy={loading}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <Label htmlFor={field('name')} className="text-xs font-semibold">
-              Name <span aria-hidden style={{ color: 'var(--color-danger, #dc2626)' }}>*</span>
+            <Label htmlFor={field('name')} className="text-[13px] font-normal text-neutral-700">
+              Name <span aria-hidden className="text-accent-700">*</span>
             </Label>
-            <Input id={field('name')} required autoComplete="name" value={form.name} onChange={set('name')} disabled={loading} placeholder="Your name" />
+            <Input id={field('name')} required autoComplete="name" value={form.name} onChange={set('name')} disabled={loading} placeholder="Your name" className={SITE_FIELD_CLASS} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor={field('email')} className="text-xs font-semibold">
-              Email <span aria-hidden style={{ color: 'var(--color-danger, #dc2626)' }}>*</span>
+            <Label htmlFor={field('email')} className="text-[13px] font-normal text-neutral-700">
+              Email <span aria-hidden className="text-accent-700">*</span>
             </Label>
-            <Input id={field('email')} type="email" required autoComplete="email" value={form.email} onChange={set('email')} disabled={loading} placeholder="you@example.com" />
+            <Input id={field('email')} type="email" required autoComplete="email" value={form.email} onChange={set('email')} disabled={loading} placeholder="you@example.com" className={SITE_FIELD_CLASS} />
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor={field('course')} className="text-xs font-semibold">
+          <Label htmlFor={field('course')} className="text-[13px] font-normal text-neutral-700">
             {copy.courseLabel}
           </Label>
-          <Input id={field('course')} value={form.course} onChange={set('course')} disabled={loading} placeholder={copy.coursePlaceholder} />
+          <Input id={field('course')} value={form.course} onChange={set('course')} disabled={loading} placeholder={copy.coursePlaceholder} className={SITE_FIELD_CLASS} />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor={field('message')} className="text-xs font-semibold">
+          <Label htmlFor={field('message')} className="text-[13px] font-normal text-neutral-700">
             Message
           </Label>
-          <Textarea id={field('message')} rows={copy.messageRows} value={form.message} onChange={set('message')} disabled={loading} placeholder={copy.messagePlaceholder} className="resize-none" />
+          <Textarea id={field('message')} rows={copy.messageRows} value={form.message} onChange={set('message')} disabled={loading} placeholder={copy.messagePlaceholder} className={`${SITE_FIELD_CLASS} resize-none`} />
         </div>
 
-        <Button type="submit" disabled={loading} className="w-full h-11 font-semibold text-sm text-white" style={{ background: 'var(--gradient-primary)' }}>
+        <Button type="submit" disabled={loading} variant="sitePrimary" size="site" className="w-full">
           {loading ? 'Sending…' : copy.submitLabel}
         </Button>
       </form>

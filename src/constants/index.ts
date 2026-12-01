@@ -1,3 +1,8 @@
+import { ROUTES } from './routes';
+
+export * from './routes';
+export * from './site-content';
+
 export const APP_NAME = 'Delta Tutors';
 
 // Resolve the canonical site URL. Prefer an explicit env var; on Vercel fall
@@ -18,26 +23,6 @@ function resolveAppUrl(): string {
 export const APP_URL = resolveAppUrl();
 export const APP_DESCRIPTION =
   'Premium SAT, ACT, AP, and Coding prep platform for students in the United States and Canada.';
-
-export const NAV_LINKS = [
-  {
-    label: 'Courses',
-    href: '/courses',
-    children: [
-      { label: 'All Courses', href: '/courses' },
-      { label: 'SAT Preparation', href: '/sat-prep' },
-      { label: 'ACT Preparation', href: '/act-prep' },
-      { label: 'AP Exams', href: '/ap-prep' },
-      { label: 'Coding', href: '/coding' },
-    ],
-  },
-  { label: 'SAT Prep', href: '/sat-prep' },
-  { label: 'ACT Prep', href: '/act-prep' },
-  { label: 'AP Exams', href: '/ap-prep' },
-  { label: 'Coding', href: '/coding' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Pricing', href: '/pricing' },
-] as const;
 
 // School year labels come from the exam data files, so a yearly update is one file per exam.
 import { SAT_SCHOOL_YEAR } from '@/lib/exams/sat-dates';
@@ -62,7 +47,7 @@ export const EXAM_TOOL_LINKS: Record<'sat' | 'act', ExamToolLink[]> = {
     {
       kind: 'dates',
       label: `SAT Test Dates ${SAT_SCHOOL_YEAR}`,
-      href: '/sat-prep/test-dates',
+      href: ROUTES.satDates,
       description: 'Every SAT date with registration deadlines, score release dates and a study plan for each.',
       ctaLabel: 'See test dates',
       tagline: `Official College Board dates · ${SAT_SCHOOL_YEAR}`,
@@ -70,7 +55,7 @@ export const EXAM_TOOL_LINKS: Record<'sat' | 'act', ExamToolLink[]> = {
     {
       kind: 'calculator',
       label: 'SAT Score Calculator',
-      href: '/sat-prep/score-calculator',
+      href: ROUTES.satCalculator,
       description: 'Superscore your attempts and estimate your score from your practice test results.',
       ctaLabel: 'Try the calculator',
       tagline: 'Instant results · Free, no sign-up',
@@ -80,7 +65,7 @@ export const EXAM_TOOL_LINKS: Record<'sat' | 'act', ExamToolLink[]> = {
     {
       kind: 'dates',
       label: `ACT Test Dates ${ACT_SCHOOL_YEAR}`,
-      href: '/act-prep/test-dates',
+      href: ROUTES.actDates,
       description: 'US and Canadian ACT dates with registration deadlines, score release dates and a study plan for each.',
       ctaLabel: 'See test dates',
       tagline: 'Official ACT dates · US & Canada',
@@ -88,7 +73,7 @@ export const EXAM_TOOL_LINKS: Record<'sat' | 'act', ExamToolLink[]> = {
     {
       kind: 'calculator',
       label: 'ACT Score Calculator',
-      href: '/act-prep/score-calculator',
+      href: ROUTES.actCalculator,
       description: 'Superscore your attempts and estimate your composite from your practice test results.',
       ctaLabel: 'Try the calculator',
       tagline: 'Instant results · Free, no sign-up',
@@ -98,144 +83,79 @@ export const EXAM_TOOL_LINKS: Record<'sat' | 'act', ExamToolLink[]> = {
 
 export const ALL_EXAM_TOOL_LINKS = [...EXAM_TOOL_LINKS.sat, ...EXAM_TOOL_LINKS.act];
 
-export const FOOTER_LINKS = {
-  company: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Contact', href: '/contact' },
-  ],
-  testPrep: [
-    { label: 'SAT Preparation', href: '/sat-prep' },
-    { label: 'ACT Preparation', href: '/act-prep' },
-    { label: 'AP Exams', href: '/ap-prep' },
-    { label: 'Practice Tests', href: '/dashboard' },
-  ],
-  coding: [
-    { label: 'Python', href: '/coding' },
-    { label: 'Machine Learning', href: '/coding' },
-    { label: 'Data Science', href: '/coding' },
-    { label: 'Web Development', href: '/coding' },
-  ],
-  support: [
-    { label: 'Help Center', href: '/help' },
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
-    { label: 'Accessibility', href: '/accessibility' },
-  ],
+export type PricingPlan = {
+  id: 'foundation' | 'scholar' | 'elite';
+  name: string;
+  /** Live 1:1 hours a month: drives the effective hourly rate shown on the site. */
+  sessionsPerMonth: number;
+  price: number;
+  /** Shown on the plan card and sent to Stripe as the product description. */
+  description: string;
+  billingPeriod: 'monthly';
+  isPopular?: boolean;
+  features: string[];
 };
 
-export const STATS = [
-  { value: '250,000+', label: 'Students Enrolled' },
-  { value: '98%', label: 'Score Improvement' },
-  { value: '500+', label: 'Practice Tests' },
-  { value: '4.9/5', label: 'Average Rating' },
-];
-
-export const TESTIMONIALS = [
-  {
-    id: '1',
-    name: 'Sarah Chen',
-    role: 'SAT Student',
-    school: 'Westfield High School, NJ',
-    avatarUrl: '/images/instructors/avatar-1.jpg',
-    content:
-      'I improved my SAT score by 240 points after 3 months on Delta Tutors. The adaptive practice system knew exactly where I was weak and focused my prep there.',
-    score: '1580',
-    improvement: '+240',
-    rating: 5,
-  },
-  {
-    id: '2',
-    name: 'Marcus Thompson',
-    role: 'AP Student',
-    school: 'Riverside Academy, CA',
-    avatarUrl: '/images/instructors/avatar-2.jpg',
-    content:
-      'Passed 4 AP exams with 5s this year. The structured curriculum and detailed explanations made complex topics click for me.',
-    score: '5 on 4 APs',
-    improvement: '5s across the board',
-    rating: 5,
-  },
-  {
-    id: '3',
-    name: 'Priya Patel',
-    role: 'Coding Student',
-    school: 'Toronto District School Board, ON',
-    avatarUrl: '/images/instructors/avatar-3.jpg',
-    content:
-      'Started with zero coding experience and landed my first internship after the Python + Data Science track. The projects were real-world and the feedback was excellent.',
-    score: 'First Internship',
-    improvement: 'Zero to hired',
-    rating: 5,
-  },
-  {
-    id: '4',
-    name: 'James Okoye',
-    role: 'ACT Student',
-    school: 'Lincoln Prep, TX',
-    avatarUrl: '/images/instructors/avatar-4.jpg',
-    content:
-      "My ACT composite jumped from 28 to 34. Delta Tutors' mock tests were nearly identical to the real thing — I felt completely prepared on test day.",
-    score: '34 Composite',
-    improvement: '+6 points',
-    rating: 5,
-  },
-];
-
-export const PRICING_PLANS = [
+/** Monthly tutoring plans. Single source for the pricing page, home price rows and Stripe checkout. */
+export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'foundation',
     name: 'Foundation',
+    sessionsPerMonth: 4,
     price: Number(process.env.NEXT_PUBLIC_PRICE_FOUNDATION ?? 249),
-    description: 'For students just starting their prep journey',
-    billingPeriod: 'monthly' as const,
+    description: 'For students starting their prep.',
+    billingPeriod: 'monthly',
     features: [
-      { text: '4 live 1:1 sessions/month (1 hr each)', included: true },
-      { text: 'Email doubt solving (48 hr response)', included: true },
-      { text: 'Monthly progress snapshot', included: true },
-      { text: 'Access to study resource library', included: true },
-      { text: '1 free diagnostic session to start', included: true },
-      { text: 'Priority scheduling', included: false },
-      { text: 'Mock tests included', included: false },
+      '4 live 1:1 sessions (1 hr each)',
+      'Email help, 48 hr reply',
+      'Monthly progress report',
+      'Study resource library',
+      'Free diagnostic session to start',
     ],
   },
   {
     id: 'scholar',
     name: 'Scholar',
+    sessionsPerMonth: 8,
     price: Number(process.env.NEXT_PUBLIC_PRICE_SCHOLAR ?? 449),
-    description: 'The complete prep experience for serious students',
-    billingPeriod: 'monthly' as const,
+    description: 'The full program for steady score gains.',
+    billingPeriod: 'monthly',
     isPopular: true,
     features: [
-      { text: '8 live 1:1 sessions/month (1 hr each)', included: true },
-      { text: 'Priority scheduling (48 hr guarantee)', included: true },
-      { text: 'WhatsApp doubt solving (24 hr response)', included: true },
-      { text: 'Weekly progress report + parent update', included: true },
-      { text: '1 full mock test per month', included: true },
-      { text: 'Custom practice sets after every session', included: true },
-      { text: 'Access to study resource library', included: true },
+      '8 live 1:1 sessions (1 hr each)',
+      'WhatsApp help, 24 hr reply',
+      'Weekly parent report',
+      '1 full mock test a month with review',
+      'Custom practice set after each session',
+      'Priority scheduling',
     ],
   },
   {
     id: 'elite',
     name: 'Elite',
+    sessionsPerMonth: 12,
     price: Number(process.env.NEXT_PUBLIC_PRICE_ELITE ?? 649),
-    description: 'Maximum support for top-score targets & Ivy goals',
-    billingPeriod: 'monthly' as const,
+    description: 'For top-score targets and selective colleges.',
+    billingPeriod: 'monthly',
     features: [
-      { text: '12 live 1:1 sessions/month (1 hr each)', included: true },
-      { text: 'Easy scheduling — confirmed within 24 hrs', included: true },
-      { text: 'Instant doubt solving — anytime via WhatsApp', included: true, highlight: true },
-      { text: 'Weekly detailed progress report', included: true },
-      { text: '2 full mock tests per month + review', included: true },
-      { text: 'Custom study roadmap (updated monthly)', included: true },
-      { text: 'College application test strategy call', included: true },
+      '12 live 1:1 sessions (1 hr each)',
+      'WhatsApp help, same day',
+      'Weekly detailed report',
+      '2 full mock tests a month with review',
+      'Custom study roadmap',
+      'College application test strategy call',
     ],
   },
 ];
 
 export const HOURLY_RATE = Number(process.env.NEXT_PUBLIC_PRICE_HOURLY ?? 80);
+
+/** Plan price ÷ sessions, rounded: "$56 per hour". */
+export const effectiveHourlyRate = (plan: { price: number; sessionsPerMonth: number }) =>
+  Math.round(plan.price / plan.sessionsPerMonth);
+
+/** Lowest per-hour price across the monthly plans ("from $54 / hour"). */
+export const LOWEST_HOURLY_RATE = Math.min(...PRICING_PLANS.map(effectiveHourlyRate));
 
 export const SUBJECT_COLORS: Record<string, string> = {
   SAT_PREP: 'var(--color-sat)',
@@ -244,23 +164,3 @@ export const SUBJECT_COLORS: Record<string, string> = {
   CODING: 'var(--color-coding)',
   HIGH_SCHOOL: 'var(--color-highschool)',
 };
-
-export const ROUTES = {
-  home: '/',
-  courses: '/courses',
-  satPrep: '/sat-prep',
-  actPrep: '/act-prep',
-  apPrep: '/ap-prep',
-  coding: '/coding',
-  subjects: '/subjects',
-  blog: '/blog',
-  about: '/about',
-  contact: '/contact',
-  pricing: '/pricing',
-  signIn: '/sign-in',
-  signUp: '/sign-up',
-  dashboard: '/dashboard',
-  profile: '/profile',
-  settings: '/settings',
-  admin: '/admin',
-} as const;

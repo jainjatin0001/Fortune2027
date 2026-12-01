@@ -2,59 +2,54 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuthPopup } from '@/components/site/useAuthPopup';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/constants';
 
 interface Props {
   courseId: string;
   isFree: boolean;
+  className?: string;
 }
 
-export function EnrollButton({ courseId, isFree }: Props) {
+/** Free course: enrol and go to the dashboard. Paid: Stripe checkout. Signed out: sign-up/sign-in pop-up. */
+export function EnrollButton({ courseId, isFree, className }: Props) {
   const router = useRouter();
+  const { requireAuth, openAuth } = useAuthPopup();
   const [loading, setLoading] = useState(false);
 
   async function handleEnroll() {
+    if (!requireAuth()) return;
     setLoading(true);
     try {
       if (isFree) {
-        const res = await fetch('/api/enrollment', {
+        const res = await fetch(ROUTES.api.enrollment, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ courseId }),
         });
-        if (res.status === 401) { router.push('/sign-in'); return; }
-        if (res.ok) router.push('/dashboard/courses');
+        if (res.status === 401) { openAuth(); return; }
+        if (res.ok) router.push(ROUTES.dashboardCourses);
         return;
       }
 
-      const res = await fetch('/api/checkout/session', {
+      const res = await fetch(ROUTES.api.checkout, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'course', courseId }),
       });
-      if (res.status === 401) { router.push('/sign-in'); return; }
+      if (res.status === 401) { openAuth(); return; }
       const data = await res.json();
-      if (res.ok && data.url) window.location.href = data.url;
+      if (res.ok && data.url) window.location.assign(data.url);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <Button
-      onClick={handleEnroll}
-      disabled={loading}
-      className="w-full h-12 text-base font-bold text-white shadow-md hover:opacity-90 transition-opacity"
-      style={{ background: 'var(--gradient-primary)' }}
-    >
-      {loading ? (
-        <Loader2 className="h-5 w-5 animate-spin" />
-      ) : isFree ? (
-        'Enroll for Free'
-      ) : (
-        'Enroll Now'
-      )}
+    <Button onClick={handleEnroll} disabled={loading} variant="sitePrimary" size="site" className={className ?? 'w-full'}>
+      {loading ? <Loader2 className="h-5 w-5 animate-spin" aria-label="Loading" /> : isFree ? 'Enroll for free' : 'Enroll now'}
     </Button>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { APP_NAME, APP_URL, APP_DESCRIPTION } from '@/constants';
+import { APP_NAME, APP_URL, APP_DESCRIPTION, SOCIAL_LINKS } from '@/constants';
 
 /**
  * Central SEO helpers for public (marketing) pages.
@@ -13,10 +13,7 @@ import { APP_NAME, APP_URL, APP_DESCRIPTION } from '@/constants';
 export const SITE_TAGLINE = 'Online SAT, ACT, AP & Coding Tutoring for US & Canadian Students';
 
 /** Official social profiles (no tracking params). Used for Organization `sameAs`. */
-export const SOCIAL_PROFILES = [
-  'https://www.instagram.com/delta._tutors/',
-  'https://www.linkedin.com/company/deltatutors/',
-];
+export const SOCIAL_PROFILES = SOCIAL_LINKS.map((l) => l.href);
 
 export const LOGO_PATH = '/images/logos/logo_5.png';
 

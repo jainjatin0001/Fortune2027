@@ -102,3 +102,29 @@ function decodeEntities(s: string): string {
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+
+export type TocEntry = { id: string; text: string };
+
+/**
+ * Gives every <h2> in rendered blog HTML an id (kept if the editor already set one)
+ * and returns the list for the "On this page" table of contents.
+ */
+export function withHeadingIds(html: string): { html: string; toc: TocEntry[] } {
+  const toc: TocEntry[] = [];
+  const used = new Set<string>();
+  const out = html.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (whole, attrs: string, inner: string) => {
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
+    if (!text) return whole;
+    const existing = /\bid="([^"]+)"/i.exec(attrs)?.[1];
+    let id = existing ?? (text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section');
+    if (!existing) {
+      let n = 2;
+      const base = id;
+      while (used.has(id)) id = `${base}-${n++}`;
+    }
+    used.add(id);
+    toc.push({ id, text });
+    return existing ? whole : `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+  return { html: out, toc };
+}

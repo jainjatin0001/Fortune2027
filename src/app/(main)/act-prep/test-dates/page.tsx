@@ -12,8 +12,9 @@ import {
 } from '@/lib/exams/act-dates';
 import { ExamToolPage, ToolContentSection } from '@/features/exam-tools/ExamToolPage';
 import { DatesTable, NextTestCard, StudyPlanList } from '@/features/exam-tools/DateComponents';
+import { ROUTES } from '@/constants';
 
-const PATH = '/act-prep/test-dates';
+const PATH = ROUTES.actDates;
 const ACT = EXAMS.act;
 
 // Statuses ("registration open", "next ACT") depend on today's date: refresh daily.
@@ -41,11 +42,10 @@ const SCHEDULES = [
 export default function ActTestDatesPage() {
   return (
     <ExamToolPage
-      toolsBackground="var(--color-background-alt)"
       afterTools={<ActDateGuides />}
       exam="act"
       path={PATH}
-      breadcrumbLabel="Test Dates"
+      breadcrumbLabel="Test dates"
       eyebrow={`ACT ${ACT_SCHOOL_YEAR}`}
       title={`ACT Test Dates ${ACT_SCHOOL_YEAR}`}
       intro={
@@ -56,11 +56,11 @@ export default function ActTestDatesPage() {
       note={
         <>
           Sources:{' '}
-          <a href={ACT_US_SCHEDULE.registerUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+          <a href={ACT_US_SCHEDULE.registerUrl} target="_blank" rel="noopener noreferrer">
             ACT (US)
           </a>{' '}
           and{' '}
-          <a href={ACT_INTERNATIONAL_SCHEDULE.registerUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+          <a href={ACT_INTERNATIONAL_SCHEDULE.registerUrl} target="_blank" rel="noopener noreferrer">
             ACT Global (international)
           </a>
           , last checked {formatDate(ACT_DATES_LAST_CHECKED, 'short')}.
@@ -85,7 +85,7 @@ export default function ActTestDatesPage() {
           variant="wide"
           title={schedule.title}
           intro={intro}
-          background={i % 2 ? 'var(--color-background-alt)' : undefined}
+          band={i % 2 === 1}
         >
           <DatesTable examName={ACT.name} schedule={schedule} />
         </ToolContentSection>
@@ -121,28 +121,28 @@ function ActDateGuides() {
     <ToolContentSection title="How to choose your ACT date">
       <ul>
         <li>
-          <strong>Juniors (grade 11):</strong> take your first ACT in February or April, so you have June,
+          <strong>Juniors (grade 11):</strong>{' '}take your first ACT in February or April, so you have June,
           July and the fall of senior year to retake if needed.
         </li>
         <li>
-          <strong>Seniors (grade 12) applying early:</strong> aim for September or October so your scores
+          <strong>Seniors (grade 12) applying early:</strong>{' '}aim for September or October so your scores
           arrive before November early deadlines.
         </li>
         <li>
-          <strong>Seniors applying Regular Decision:</strong> December is usually the last date colleges
+          <strong>Seniors applying Regular Decision:</strong>{' '}December is usually the last date colleges
           accept. Check each college&apos;s policy.
         </li>
         <li>
-          <strong>Plan for two attempts.</strong> ACT automatically creates a superscore from your best
+          <strong>Plan for two attempts.</strong>{' '}ACT automatically creates a superscore from your best
           English, Math and Reading scores across test dates.
         </li>
       </ul>
     </ToolContentSection>
 
-    <ToolContentSection title="ACT fees and tips for Canadian students" background="var(--color-background-alt)">
+    <ToolContentSection title="ACT fees and tips for Canadian students" band>
       <p>
         In the US, the ACT (English, Math and Reading) costs <strong>${ACT_FEES.base}</strong>. Adding Science
-        costs <strong>${ACT_FEES.science}</strong> more and Writing <strong>${ACT_FEES.writing}</strong> more.
+        costs <strong>${ACT_FEES.science}</strong>{' '}more and Writing <strong>${ACT_FEES.writing}</strong>{' '}more.
         Late registration adds <strong>${ACT_FEES.lateRegistration}</strong>, and standby testing costs{' '}
         <strong>${ACT_FEES.standby}</strong>.{' '}
         <a href={ACT_FEES.sourceUrl} target="_blank" rel="noopener noreferrer">

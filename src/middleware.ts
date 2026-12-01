@@ -1,5 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
+import { ROUTES } from '@/constants/routes';
 
 const isPublicRoute = createRouteMatcher([
   '/',
@@ -8,18 +9,25 @@ const isPublicRoute = createRouteMatcher([
   '/sat-prep(.*)',
   '/act-prep(.*)',
   '/ap-prep(.*)',
+  ROUTES.highSchool,
   '/coding(.*)',
   '/blog(.*)',
   '/about',
   '/careers',
   '/contact',
   '/pricing',
+  ROUTES.privacy,
+  ROUTES.terms,
+  ROUTES.refunds,
+  ROUTES.accessibility,
   '/sign-in(.*)',
   '/sign-up(.*)',
   // Signed-out visitors see a sign-up preview here; other dashboard pages still require sign-in
   '/dashboard',
   '/api/webhook(.*)',
   '/api/contact',
+  // Free SAT practice (the save route checks sign-in itself)
+  '/api/practice(.*)',
   '/api/newsletter',
   '/api/questions',
   '/sitemap.xml',

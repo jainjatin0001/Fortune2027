@@ -3,8 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import { ExamToolPage, ToolContentSection } from '@/features/exam-tools/ExamToolPage';
 import { SuperscoreCalculator } from '@/features/exam-tools/calculator/SuperscoreCalculator';
 import { ScoreEstimator } from '@/features/exam-tools/calculator/ScoreEstimator';
+import { ROUTES } from '@/constants';
 
-const PATH = '/sat-prep/score-calculator';
+const PATH = ROUTES.satCalculator;
 
 const ESTIMATE_DISCLAIMER =
   "This is an estimate. The digital SAT adapts to you: your second module is easier or harder depending on how you did in the first, and harder questions can count for more. Two students with the same number right can get different scores. For an official practice score, use College Board's Bluebook app.";
@@ -25,14 +26,14 @@ export default function SatScoreCalculatorPage() {
     <ExamToolPage
       exam="sat"
       path={PATH}
-      breadcrumbLabel="Score Calculator"
+      breadcrumbLabel="Score calculator"
       eyebrow="Free SAT tool"
       title="SAT Score Calculator"
       intro={
         <p>
-          Two free calculators in one place. Use the <a href="#superscore" className="underline">superscore calculator</a> to
+          Two free calculators in one place. Use the <a href="#superscore">superscore calculator</a> to
           combine your best section scores from several SAT attempts, or the{' '}
-          <a href="#estimate" className="underline">score estimator</a> to turn a practice test result into an estimated
+          <a href="#estimate">score estimator</a> to turn a practice test result into an estimated
           score range.
         </p>
       }
@@ -46,7 +47,7 @@ export default function SatScoreCalculatorPage() {
 
       <ToolContentSection title="How SAT scoring works">
         <p>
-          The digital SAT has two sections: <strong>Reading &amp; Writing</strong> and <strong>Math</strong>. Each
+          The digital SAT has two sections: <strong>Reading &amp; Writing</strong>{' '}and <strong>Math</strong>. Each
           is scored from 200 to 800, for a total score between 400 and 1600. There is no penalty for wrong
           answers, so never leave a question blank.
         </p>
@@ -57,7 +58,7 @@ export default function SatScoreCalculatorPage() {
         </p>
       </ToolContentSection>
 
-      <ToolContentSection title="What is an SAT superscore?" background="var(--color-background-alt)">
+      <ToolContentSection title="What is an SAT superscore?" band>
         <p>
           A superscore combines your highest Reading &amp; Writing score and your highest Math score from
           different test dates. For example, 650 Reading &amp; Writing in March and 700 Math in May gives a

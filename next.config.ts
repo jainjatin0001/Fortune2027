@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
       // Keep these forever so old links/backlinks keep their value.
       { source: '/courses/delta-sat-ecxellence', destination: '/courses/delta-sat-excellence', permanent: true },
       { source: '/courses/AP-Calculus-AB-2026', destination: '/courses/ap-calculus-ab', permanent: true },
+      // Old guide topic URLs (/blog?category=sat-prep, /blog/articles?topic=sat-prep) → /blog/category/sat-prep
+      { source: '/blog', has: [{ type: 'query', key: 'category', value: '(?<cat>.+)' }], destination: '/blog/category/:cat', permanent: true },
+      { source: '/blog/articles', has: [{ type: 'query', key: 'topic', value: '(?<cat>.+)' }], destination: '/blog/category/:cat', permanent: true },
     ];
   },
   async headers() {

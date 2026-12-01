@@ -1,7 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { STATUS_PAGES } from '@/constants';
+import { StatusPage } from '@/components/site/StatusPage';
+import { LinkButton } from '@/components/site/LinkButton';
+
+const COPY = STATUS_PAGES.error;
 
 export default function Error({
   error,
@@ -15,31 +20,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <section className="section-padding" style={{ background: 'var(--color-background)' }}>
-      <div className="container-narrow text-center">
-        <h1 className="text-heading-2 mb-4" style={{ color: 'var(--color-foreground)' }}>
-          Something went wrong
-        </h1>
-        <p className="text-body-lg mb-8" style={{ color: 'var(--color-muted-foreground)' }}>
-          Sorry, this page didn&apos;t load properly. Please try again.
-        </p>
-        <div className="flex justify-center gap-3">
-          <button
-            onClick={() => unstable_retry()}
-            className="px-6 py-3 rounded-lg font-semibold text-white"
-            style={{ background: 'var(--color-primary)' }}
-          >
-            Try again
-          </button>
-          <Link
-            href="/"
-            className="px-6 py-3 rounded-lg font-semibold"
-            style={{ background: 'var(--color-muted)', color: 'var(--color-foreground)' }}
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </section>
+    <StatusPage
+      kicker={COPY.kicker}
+      title={COPY.title}
+      text={COPY.text}
+      actions={
+        <>
+          <Button variant="sitePrimary" size="site" onClick={() => unstable_retry()}>
+            {COPY.retry}
+          </Button>
+          <LinkButton href={COPY.secondary.href} variant="secondary">
+            {COPY.secondary.label}
+          </LinkButton>
+        </>
+      }
+    />
   );
 }

@@ -40,7 +40,7 @@ export function ScoreEstimator({ exam, disclaimer }: { exam: ScoredExam; disclai
       title={`${config.examName} Score Estimator`}
       description={`Enter how many questions you got right on a full-length ${config.examName} practice test to see an estimated score range.`}
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
           {rows.map(({ section: s, error }) => (
             <ScoreField
@@ -53,7 +53,7 @@ export function ScoreEstimator({ exam, disclaimer }: { exam: ScoredExam; disclai
               error={error}
             />
           ))}
-          <p className="sm:col-span-2 text-xs leading-relaxed" style={{ color: 'var(--color-muted-foreground)' }}>
+          <p className="m-0 text-[13px] leading-relaxed text-neutral-700 sm:col-span-2">
             {disclaimer}
           </p>
         </div>

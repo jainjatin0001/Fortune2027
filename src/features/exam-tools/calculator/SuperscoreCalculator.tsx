@@ -45,11 +45,11 @@ export function SuperscoreCalculator({ exam }: { exam: ScoredExam }) {
       title={`${config.examName} Superscore Calculator`}
       description={`Enter the section scores from each ${config.examName} you've taken. Your superscore combines your best ${required.join(', ').replace(/, ([^,]*)$/, ' and $1')} scores.`}
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-14">
         <div className="space-y-4">
           {attempts.map((a, i) => (
-            <fieldset key={a.id} className="rounded-xl border p-4" style={{ borderColor: 'var(--color-border)' }}>
-              <legend className="px-1 text-sm font-semibold" style={{ color: 'var(--color-foreground)' }}>
+            <fieldset key={a.id} className="m-0 border-0 border-b border-divider p-0 pb-4">
+              <legend className="mb-2 p-0 font-heading text-xl">
                 Attempt {i + 1}
               </legend>
               <div className="flex items-start gap-3">
@@ -71,8 +71,7 @@ export function SuperscoreCalculator({ exam }: { exam: ScoredExam }) {
                   <button
                     type="button"
                     onClick={() => removeAttempt(a.id)}
-                    className="mt-6 p-2 rounded-lg transition-colors hover:bg-[var(--color-muted)]"
-                    style={{ color: 'var(--color-muted-foreground)' }}
+                    className="mt-6 rounded-[4px] p-2 text-neutral-700 hover:bg-text/7"
                     aria-label={`Remove attempt ${i + 1}`}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -82,7 +81,7 @@ export function SuperscoreCalculator({ exam }: { exam: ScoredExam }) {
             </fieldset>
           ))}
           {attempts.length < MAX_ATTEMPTS && (
-            <Button type="button" variant="outline" size="sm" onClick={addAttempt}>
+            <Button type="button" variant="siteSecondary" size="siteSm" onClick={addAttempt}>
               <Plus className="h-4 w-4 mr-1" /> Add another attempt
             </Button>
           )}
