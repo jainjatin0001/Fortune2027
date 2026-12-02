@@ -7,9 +7,17 @@ import type { FaqItem } from '@/components/site/Faq';
 import type { NumberedItem } from '@/components/site/NumberedList';
 import type { Step } from '@/components/site/Steps';
 import { ACT_SCHOOL_YEAR } from '@/lib/exams/act-dates';
+import { EXAMS, GUEST_DASHBOARD_PATH } from '@/lib/exams';
 import { ROUTES } from './routes';
 
-export type SiteLink = { label: string; href: string };
+/** A link; with `signedOutHref`, guests go there instead of `href` (rendered by AuthLink). */
+export type SiteLink = { label: string; href: string; signedOutHref?: string };
+
+/**
+ * The free SAT diagnostic: signed-in students go straight to the mock test; guests land on the
+ * dashboard preview (greyed dashboard with the sign-up card) and reach their dashboard after signing up.
+ */
+export const SAT_DIAGNOSTIC_LINK = { href: EXAMS.sat.mockTestPath, signedOutHref: GUEST_DASHBOARD_PATH };
 
 /** Sample term plan card (high school hero). */
 export type TermPlan = {
@@ -42,7 +50,8 @@ export const CONTACT_EMAIL = 'info.deltatutors@gmail.com';
 export const CONTACT_PHONE = { display: '+1 902 220 4218', tel: '+19022204218' };
 
 export const SITE_TAGLINE_SHORT = 'Pursuit of excellence';
-export const FOOTER_BLURB = 'Online tutoring for high school students in the US and Canada.';
+export const FOOTER_BLURB =
+  'Premium academic preparation for students in the United States and Canada. SAT, ACT, AP, Coding & High School — all in one place.';
 
 /** Official social profiles (no tracking params). Footer links + Organization `sameAs`. */
 export const SOCIAL_LINKS: SiteLink[] = [
@@ -61,7 +70,7 @@ export const NAV_MENU_LABELS = { prep: 'Test prep', courses: 'Courses' } as cons
 /** Footer "Practice" column: free tools, no account needed. (The navbar's Practice item links straight to the practice page.) */
 export const PRACTICE_LINKS: (SiteLink & { shortLabel: string })[] = [
   { label: 'SAT practice questions', shortLabel: 'SAT practice', href: ROUTES.satPractice },
-  { label: 'SAT diagnostic test', shortLabel: 'SAT diagnostic', href: ROUTES.diagnostic },
+  { label: 'SAT diagnostic test', shortLabel: 'SAT diagnostic', ...SAT_DIAGNOSTIC_LINK },
   { label: 'Score & superscore calculator', shortLabel: 'Score calculator', href: ROUTES.satCalculator },
   { label: 'SAT test dates', shortLabel: 'SAT test dates', href: ROUTES.satDates },
   { label: 'ACT test dates', shortLabel: 'ACT test dates', href: ROUTES.actDates },
@@ -96,7 +105,7 @@ export const TEST_PREP_MENU: NavColumn[] = [
     links: [
       { label: 'SAT prep', href: ROUTES.satPrep },
       { label: 'ACT prep', href: ROUTES.actPrep },
-      { label: 'Free SAT diagnostic test', href: ROUTES.diagnostic },
+      { label: 'Free SAT diagnostic test', ...SAT_DIAGNOSTIC_LINK },
       { label: 'SAT & ACT test dates', href: ROUTES.satDates },
       { label: 'SAT & ACT score calculator', href: ROUTES.satCalculator },
     ],
@@ -148,7 +157,7 @@ export const COURSES_MENU: NavColumn[] = [
 export const NAV_PROMO = {
   title: 'Not sure where to start?',
   text: 'Take the free diagnostic and a tutor will review it with you.',
-  cta: { label: 'Start free', href: ROUTES.diagnostic },
+  cta: { label: 'Start free', ...SAT_DIAGNOSTIC_LINK } satisfies SiteLink,
 };
 
 /** Plain top-level links (between/after the two mega menus). */
@@ -172,10 +181,10 @@ export const SERVICES: NumberedItem[] = [
 ];
 
 /** "Start free" row: free things a family can do before paying. */
-export const START_FREE_ITEMS: { title: string; description: string; href: string }[] = [
-  { title: 'SAT diagnostic test', href: ROUTES.diagnostic, description: 'Two modules per section, full length, with a score report.' },
-  { title: 'SAT score calculator', href: ROUTES.satCalculator, description: 'Estimate a 400–1600 score and calculate your superscore.' },
-  { title: 'ACT dates & calculator', href: ROUTES.actDates, description: `Every ${ACT_SCHOOL_YEAR} ACT date and a 1–36 composite estimate.` },
+export const START_FREE_ITEMS: { title: string; description: string; href: string; signedOutHref?: string }[] = [
+  { title: 'SAT diagnostic test', ...SAT_DIAGNOSTIC_LINK, description: 'Two modules per section, full length, with a score report.' },
+  { title: 'SAT practice', href: ROUTES.satPractice, description: 'Build your own quiz: choose the section, skill, difficulty and number of questions.' },
+  { title: 'SAT & ACT dates & score calculators', href: ROUTES.satDates, description: `Every ${ACT_SCHOOL_YEAR} test date, plus 400–1600 SAT and 1–36 ACT score estimates.` },
   { title: 'Tutor review call', href: ROUTES.contact, description: '20 minutes with a tutor to read your report and set a target.' },
 ];
 
@@ -371,6 +380,14 @@ export const TOOL_TUTOR_CARD: Record<'dates' | 'calculator', { title: string; te
     text: 'A tutor can review your score report with you for free and plan your next attempt.',
     cta: 'Book a free review',
   },
+};
+
+/** "Keep going" card on the test-dates pages, in place of the score calculator. */
+export const TOOL_PRACTICE_CARD = {
+  title: 'Start practising',
+  text: 'Build your own SAT quiz: choose the section, skill, difficulty level and number of questions. Answers are checked as you go.',
+  cta: 'Build a practice quiz',
+  href: ROUTES.satPractice,
 };
 // Stands in for a booking calendar until one is chosen (Cal.com / Calendly embed goes here).
 export const CONTACT_CALL_STEPS: Step[] = [
@@ -584,8 +601,8 @@ export const FOOTER_LINKS: Record<'testPrep' | 'coding' | 'company', SiteLink[]>
 
 /** Band above the footer on most pages. */
 export const PRE_FOOTER_CTA = {
-  title: 'Not sure where to start? Take the free diagnostic, then talk it through with a tutor.',
-  primary: { label: 'Start free', href: ROUTES.diagnostic },
+  title: 'Not sure where to start? Build a free practice quiz around the skills you choose, then talk it through with a tutor.',
+  primary: { label: 'Start free', href: ROUTES.satPractice } as SiteLink,
   secondary: 'Book a consultation',
   /** Pages that already end in their own call to action. */
   hiddenOn: [ROUTES.contact, ROUTES.diagnostic, ROUTES.satPractice, ROUTES.satCalculator, ROUTES.actCalculator] as string[],

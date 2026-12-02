@@ -25,7 +25,8 @@ export function FreeCoursesMenu({ sections, mobile, className }: { sections: Fre
         )}
       </div>
 
-      <div className={cn('grid gap-x-7 gap-y-6', !mobile && 'grid-cols-3')}>
+      {/* Reading & Writing has the longest titles, Desmos a single course: size columns to their content. */}
+      <div className={cn('grid gap-x-7 gap-y-6', !mobile && 'grid-cols-[1.1fr_1.3fr_0.7fr]')}>
         {sections.map((s) => (
           <section key={s.key} className="flex min-w-0 flex-col gap-3">
             <h3 className="m-0 border-b border-divider pb-1.5 font-heading text-xl font-normal italic">{s.title}</h3>

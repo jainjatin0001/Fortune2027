@@ -148,15 +148,15 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
 ];
 
-export const HOURLY_RATE = Number(process.env.NEXT_PUBLIC_PRICE_HOURLY ?? 80);
+/**
+ * The 1:1 live tutoring hourly price: "from $X / hour" across the site and the Pay as you go plan.
+ * Set NEXT_PUBLIC_PRICE_HOURLY in Vercel to change it everywhere (needs a redeploy: NEXT_PUBLIC_ values are built in).
+ */
+export const HOURLY_RATE = Number(process.env.NEXT_PUBLIC_PRICE_HOURLY ?? 60);
 
 /** Plan price ÷ sessions, rounded: "$56 per hour". */
 export const effectiveHourlyRate = (plan: { price: number; sessionsPerMonth: number }) =>
   Math.round(plan.price / plan.sessionsPerMonth);
-
-/** Lowest per-hour price across the monthly plans ("from $54 / hour"). */
-export const LOWEST_HOURLY_RATE = Math.min(...PRICING_PLANS.map(effectiveHourlyRate));
-
 export const SUBJECT_COLORS: Record<string, string> = {
   SAT_PREP: 'var(--color-sat)',
   ACT_PREP: 'var(--color-act)',

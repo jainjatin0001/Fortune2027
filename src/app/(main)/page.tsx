@@ -4,7 +4,9 @@ import { pageMetadata } from '@/lib/seo';
 import { authorName, readTimeMin } from '@/lib/blog';
 import { EXAMS } from '@/lib/exams';
 import { formatTestDate, getNextDate } from '@/lib/exams/dates';
-import { ROUTES, LOWEST_HOURLY_RATE, SERVICES, START_FREE_ITEMS, HOME_HOW_IT_WORKS, HOME_FAQ } from '@/constants';
+import { ROUTES, HOURLY_RATE, SAT_DIAGNOSTIC_LINK, SERVICES, START_FREE_ITEMS, HOME_HOW_IT_WORKS, HOME_FAQ } from '@/constants';
+import { AuthLink } from '@/components/site/AuthLink';
+import { AuthLinkButton } from '@/components/site/AuthLinkButton';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { PageHero } from '@/components/site/PageHero';
 import { Plate } from '@/components/site/Plate';
@@ -63,23 +65,26 @@ export default async function HomePage() {
     <>
       <PageHero
         size="xl"
-        kicker="Online tutoring · US & Canada · Grades 8–12"
+        kicker="Online tutoring · Grades 8–12"
         title="Your own tutor, and practice that feels like test day."
         lead="Live 1:1 sessions for the digital SAT, ACT, AP exams and Python, paired with full-length timed tests in a real exam interface. Parents get a progress report every week."
         actions={
-          <>
-            <LinkButton href={ROUTES.diagnostic} size="lg">Take a free SAT diagnostic</LinkButton>
-            <LinkButton href={ROUTES.pricing} variant="secondary" size="lg">See plans &amp; pricing</LinkButton>
-          </>
+          <AuthLinkButton signedInHref={SAT_DIAGNOSTIC_LINK.href} signedOutHref={SAT_DIAGNOSTIC_LINK.signedOutHref} size="lg">
+            Take a free SAT diagnostic
+          </AuthLinkButton>
         }
-        aside={<Plate label="photo · tutor and student in a live session" priority className="min-h-[320px] lg:min-h-[480px]" />}
+        aside={
+          <AuthLink {...SAT_DIAGNOSTIC_LINK} aria-label="Take a free SAT diagnostic" className="block">
+            <Plate label="photo · tutor and student in a live session" priority className="min-h-[320px] lg:min-h-[480px]" />
+          </AuthLink>
+        }
       />
 
       <FactStrip
         facts={[
           { label: 'Next SAT', value: nextSat ? formatTestDate(nextSat, 'short') : '—', href: ROUTES.satDates },
           { label: 'Next ACT', value: nextAct ? formatTestDate(nextAct, 'short') : '—', href: ROUTES.actDates },
-          { label: '1:1 tutoring', value: `from $${LOWEST_HOURLY_RATE} / hour` },
+          { label: '1:1 tutoring', value: `from $${HOURLY_RATE} / hour` },
           { label: 'Families in', value: 'US · Canada · abroad' },
         ]}
       />
@@ -111,9 +116,14 @@ export default async function HomePage() {
             Mark for review, cross out answer choices, open the reference sheet, use the built-in Desmos calculator and
             take the scheduled break. Nothing on test day will be new.
           </p>
-          <LinkButton href={ROUTES.diagnostic} variant="ghost" className="self-start text-[17px]">
+          <AuthLinkButton
+            signedInHref={SAT_DIAGNOSTIC_LINK.href}
+            signedOutHref={SAT_DIAGNOSTIC_LINK.signedOutHref}
+            variant="ghost"
+            className="self-start text-[17px]"
+          >
             Try it with the free diagnostic →
-          </LinkButton>
+          </AuthLinkButton>
         </div>
         <Plate label="screenshot · exam interface, Math module 2" className="min-h-[300px] lg:min-h-[400px]" />
       </Section>
@@ -124,7 +134,7 @@ export default async function HomePage() {
         <Section band className="grid gap-16 py-20 lg:grid-cols-2">
           <div className="flex flex-col gap-3.5">
             <p className="kicker m-0">When you want a person</p>
-            <h2 className="section-title">Live 1:1 tutoring from ${LOWEST_HOURLY_RATE} an hour.</h2>
+            <h2 className="section-title">Live 1:1 tutoring from ${HOURLY_RATE} an hour.</h2>
             <p className="m-0 text-[17px]">
               Monthly plans for SAT, ACT, AP and Python. Your tutor sees every practice test you take and plans each
               session around it.

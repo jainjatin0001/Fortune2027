@@ -20,6 +20,7 @@ import {
 } from '@/constants';
 import type { FreeCourseNavSection } from '@/content/sat-free-courses';
 import { FreeCoursesMenu } from './FreeCoursesMenu';
+import { AuthLink } from './AuthLink';
 import { Logo } from './Logo';
 import { CLERK_SITE_APPEARANCE } from './clerkAppearance';
 
@@ -111,7 +112,8 @@ export function Navbar({ freeCourses }: { freeCourses: FreeCourseNavSection[] })
       <div className="container-site flex items-center gap-6 whitespace-nowrap py-3.5">
         <Logo className="mr-auto" />
 
-        <nav aria-label="Main" className="hidden items-center gap-[18px] font-heading text-[17px] lg:flex">
+        {/* Clear space before the account buttons so the links don't crowd "Dashboard"; scales with the screen width */}
+        <nav aria-label="Main" className="hidden items-center gap-[18px] font-heading text-[17px] lg:mr-[clamp(8px,1.6vw,24px)] lg:flex">
           {pageLink(NAV_PAGE_LINKS.practice)}
           {trigger('prep', prepId)}
           {trigger('courses', coursesId)}
@@ -127,16 +129,19 @@ export function Navbar({ freeCourses }: { freeCourses: FreeCourseNavSection[] })
               <span className="whitespace-normal font-heading text-[22px]">{NAV_PROMO.title}</span>
               <p className="m-0 whitespace-normal font-body text-sm text-neutral-700">{NAV_PROMO.text}</p>
               <Button asChild variant="sitePrimary" size="siteSm" className="self-start">
-                <Link href={NAV_PROMO.cta.href}>{NAV_PROMO.cta.label}</Link>
+                <AuthLink href={NAV_PROMO.cta.href} signedOutHref={NAV_PROMO.cta.signedOutHref}>
+                  {NAV_PROMO.cta.label}
+                </AuthLink>
               </Button>
             </div>
           </MegaPanel>
 
-          <MegaPanel id={coursesId} open={menu === 'courses'}>
+          {/* Narrow "Our courses" column; the free library takes the rest so course titles stay on one line. */}
+          <MegaPanel id={coursesId} open={menu === 'courses'} cols="grid-cols-[11rem_minmax(0,1fr)]">
             {COURSES_MENU.map((col) => (
               <MenuColumn key={col.title} column={col} />
             ))}
-            <FreeCoursesMenu sections={freeCourses} className="col-span-3" />
+            <FreeCoursesMenu sections={freeCourses} />
           </MegaPanel>
         </nav>
 
@@ -161,10 +166,11 @@ export function Navbar({ freeCourses }: { freeCourses: FreeCourseNavSection[] })
   );
 }
 
-function MegaPanel({ id, open, children }: { id: string; open: boolean; children: React.ReactNode }) {
+/** Full-width dropdown panel. `cols` sets the grid (default: four equal columns). */
+function MegaPanel({ id, open, cols = 'grid-cols-4', children }: { id: string; open: boolean; cols?: string; children: React.ReactNode }) {
   return (
     <div id={id} hidden={!open} className="absolute inset-x-0 top-full border-b border-divider bg-bg shadow-md">
-      <div className="container-site grid grid-cols-4 gap-8 pb-8 pt-7">{children}</div>
+      <div className={cn('container-site grid gap-8 pb-8 pt-7', cols)}>{children}</div>
     </div>
   );
 }
@@ -194,9 +200,9 @@ function MenuGroup({ group, mobile }: { group: NavGroup; mobile?: boolean }) {
         {group.note && <p className="kicker m-0 mt-0.5 text-[12px]">{group.note}</p>}
       </div>
       {group.links.map((l) => (
-        <Link key={l.label} href={l.href} className={cn('link', !mobile && 'font-body text-base')}>
+        <AuthLink key={l.label} href={l.href} signedOutHref={l.signedOutHref} className={cn('link', !mobile && 'font-body text-base')}>
           {l.label}
-        </Link>
+        </AuthLink>
       ))}
     </div>
   );
@@ -207,7 +213,7 @@ function AuthActions({ className, block }: { className?: string; block?: boolean
   const { isLoaded, isSignedIn } = useUser();
   const signedIn = isLoaded && isSignedIn;
   return (
-    <div className={cn('items-center gap-2', block ? 'flex flex-col items-stretch' : 'flex', className)}>
+    <div className={cn('items-center', block ? 'flex flex-col items-stretch gap-2' : 'flex gap-3', className)}>
       {!signedIn && (
         <SignInButton mode="modal" appearance={CLERK_SITE_APPEARANCE}>
           <Button variant="siteGhost" size="siteSm" className="text-text">
@@ -218,7 +224,12 @@ function AuthActions({ className, block }: { className?: string; block?: boolean
       <Button asChild variant="sitePrimary" size="siteSm">
         <Link href={ROUTES.dashboard}>Dashboard</Link>
       </Button>
-      {signedIn && !block && <UserButton appearance={{ elements: { avatarBox: 'w-8 h-8' } }} />}
+      {signedIn && !block && (
+        // Extra space so the avatar doesn't sit against the Dashboard button; grows with the screen (≈4px on phones, 12px on desktop)
+        <span className="ml-[clamp(4px,0.8vw,12px)] flex">
+          <UserButton appearance={{ elements: { avatarBox: 'w-8 h-8' } }} />
+        </span>
+      )}
     </div>
   );
 }

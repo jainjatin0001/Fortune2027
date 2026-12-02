@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { HIGH_SCHOOL_PAGE as P, LOWEST_HOURLY_RATE, ROUTES } from '@/constants';
+import { HIGH_SCHOOL_PAGE as P, HOURLY_RATE, ROUTES } from '@/constants';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { PageHero } from '@/components/site/PageHero';
@@ -46,7 +46,7 @@ export default function HighSchoolPage() {
           P.facts.grades,
           P.facts.format,
           P.facts.schedule,
-          { label: P.facts.priceLabel, value: `from $${LOWEST_HOURLY_RATE} / hour`, href: '#plans' },
+          { label: P.facts.priceLabel, value: `from $${HOURLY_RATE} / hour`, href: '#plans' },
         ]}
       />
 

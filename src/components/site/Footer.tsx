@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { APP_NAME, FOOTER_BLURB, FOOTER_LINKS, NAV_MENU_LABELS, NAV_PAGE_LINKS, PRACTICE_LINKS, SOCIAL_LINKS, TRADEMARK_NOTICE, type SiteLink } from '@/constants';
 import { LEGAL_LINKS } from '@/constants/legal-content';
+import { AuthLink } from './AuthLink';
 import { Logo } from './Logo';
 
 const COLUMNS: { title: string; links: SiteLink[] }[] = [
   { title: NAV_MENU_LABELS.prep, links: FOOTER_LINKS.testPrep },
-  { title: NAV_PAGE_LINKS.practice.label, links: PRACTICE_LINKS.map((t) => ({ label: t.shortLabel, href: t.href })) },
+  { title: NAV_PAGE_LINKS.practice.label, links: PRACTICE_LINKS.map((t) => ({ label: t.shortLabel, href: t.href, signedOutHref: t.signedOutHref })) },
   { title: 'Coding', links: FOOTER_LINKS.coding },
   { title: 'Company', links: FOOTER_LINKS.company },
 ];
@@ -31,9 +32,9 @@ export function Footer() {
             <div key={col.title} className="flex flex-col gap-[7px]">
               <h2 className="m-0 font-heading text-[17px] font-normal tracking-normal text-accent-300">{col.title}</h2>
               {col.links.map((l) => (
-                <Link key={l.href} href={l.href} className="hover:text-accent-300">
+                <AuthLink key={l.href} href={l.href} signedOutHref={l.signedOutHref} className="hover:text-accent-300">
                   {l.label}
-                </Link>
+                </AuthLink>
               ))}
             </div>
           ))}

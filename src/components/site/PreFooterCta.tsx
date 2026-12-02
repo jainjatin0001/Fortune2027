@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { AuthLink } from './AuthLink';
 import { Button } from '@/components/ui/button';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { PRE_FOOTER_CTA } from '@/constants';
@@ -17,7 +17,9 @@ export function PreFooterCta() {
         <h2 className="section-title max-w-[640px] text-[clamp(30px,3.6vw,40px)]">{title}</h2>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="sitePrimary" size="site">
-            <Link href={primary.href}>{primary.label}</Link>
+            <AuthLink href={primary.href} signedOutHref={primary.signedOutHref}>
+              {primary.label}
+            </AuthLink>
           </Button>
           <ContactModalButton preset="advisor" variant="siteSecondary" size="site">
             {secondary}

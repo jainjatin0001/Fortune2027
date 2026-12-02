@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { CONTACT_EMAIL, CONTACT_PHONE, LOWEST_HOURLY_RATE, ROUTES, SAT_PRACTICE as P, SAT_SECTIONS } from '@/constants';
+import { CONTACT_EMAIL, CONTACT_PHONE, HOURLY_RATE, ROUTES, SAT_PRACTICE as P, SAT_SECTIONS } from '@/constants';
 import { EXAMS } from '@/lib/exams';
 import { SAT_SCHEDULE } from '@/lib/exams/sat-dates';
 import { formatTestDate, todayIn } from '@/lib/exams/dates';
@@ -108,7 +108,7 @@ export default function SatPracticePage() {
             },
             {
               title: tutoring.title,
-              sub: tutoring.sub(LOWEST_HOURLY_RATE),
+              sub: tutoring.sub(HOURLY_RATE),
               cta: (
                 <ContactModalButton preset="advisor" defaultCourse="SAT" variant="siteSecondary" size="site">
                   {P.levels.ctas.consult}
