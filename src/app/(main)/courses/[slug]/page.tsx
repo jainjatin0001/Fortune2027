@@ -194,7 +194,9 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   const priceLabel = course.isFree ? 'Free' : formatPrice(price).replace(/\.00$/, '');
   const instructor = course.instructors[0]?.instructor ?? null;
   const modules = course.modules;
-  const { descText, meta } = parseMeta(course.description);
+  const { descText: rawDesc, meta } = parseMeta(course.description);
+  // The page title is the only h1; headings typed in the admin editor become h2 (same as blog posts)
+  const descText = rawDesc.replace(/<(\/?)h1\b/gi, '<$1h2');
   const includes = Object.entries(meta).map(([k, v]) => includeLabel(k, v));
 
   const priceCard = (

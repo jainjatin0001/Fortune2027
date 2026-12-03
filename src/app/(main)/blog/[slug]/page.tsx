@@ -7,11 +7,11 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/prisma';
 import { renderBlogHtml, withHeadingIds } from '@/lib/blog-content';
 import { authorName, formatPostDate, readTimeMin } from '@/lib/blog';
-import { ROUTES } from '@/constants';
+import { ROUTES, SAT_DIAGNOSTIC_LINK } from '@/constants';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { Plate } from '@/components/site/Plate';
-import { LinkButton } from '@/components/site/LinkButton';
+import { AuthLinkButton } from '@/components/site/AuthLinkButton';
 import 'katex/dist/katex.min.css';
 
 // New edits show up within a minute
@@ -62,7 +62,10 @@ function ArticleCta({ category }: { category?: string | null }) {
       </span>
       <div className="self-start">
         {sat ? (
-          <LinkButton href={ROUTES.diagnostic}>Take the free SAT diagnostic</LinkButton>
+          // Signed in: straight to the SAT mock test; guests: the dashboard preview with the sign-up card
+          <AuthLinkButton signedInHref={SAT_DIAGNOSTIC_LINK.href} signedOutHref={SAT_DIAGNOSTIC_LINK.signedOutHref}>
+            Take the free SAT diagnostic
+          </AuthLinkButton>
         ) : (
           <ContactModalButton preset="advisor" defaultCourse={category ?? undefined} variant="sitePrimary" size="site">
             Book a free consultation

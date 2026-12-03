@@ -102,7 +102,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'foundation',
     name: 'Foundation',
     sessionsPerMonth: 4,
-    price: Number(process.env.NEXT_PUBLIC_PRICE_FOUNDATION ?? 249),
+    price: Number(process.env.NEXT_PUBLIC_PRICE_FOUNDATION ?? 229),
     description: 'For students starting their prep.',
     billingPeriod: 'monthly',
     features: [
@@ -117,7 +117,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'scholar',
     name: 'Scholar',
     sessionsPerMonth: 8,
-    price: Number(process.env.NEXT_PUBLIC_PRICE_SCHOLAR ?? 449),
+    price: Number(process.env.NEXT_PUBLIC_PRICE_SCHOLAR ?? 429),
     description: 'The full program for steady score gains.',
     billingPeriod: 'monthly',
     isPopular: true,
@@ -134,7 +134,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'elite',
     name: 'Elite',
     sessionsPerMonth: 12,
-    price: Number(process.env.NEXT_PUBLIC_PRICE_ELITE ?? 649),
+    price: Number(process.env.NEXT_PUBLIC_PRICE_ELITE ?? 629),
     description: 'For top-score targets and selective colleges.',
     billingPeriod: 'monthly',
     features: [

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { SignInButton, UserButton, useUser } from '@clerk/nextjs';
+import { SignInButton, UserButton, useClerk, useUser } from '@clerk/nextjs';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -88,9 +88,9 @@ export function Navbar({ freeCourses }: { freeCourses: FreeCourseNavSection[] })
     <header
       className="sticky top-0 z-[200] border-b border-divider bg-bg"
       onPointerLeave={(e) => isMouse(e) && setMenu(null)}
-      // Any link click navigates: close whatever is open
+      // Any link click navigates, and Sign in opens its pop-up: close whatever is open
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest('a')) {
+        if ((e.target as HTMLElement).closest('a, [data-closes-menu]')) {
           setMenu(null);
           setMobileOpen(false);
         }
@@ -210,13 +210,14 @@ function MenuGroup({ group, mobile }: { group: NavGroup; mobile?: boolean }) {
 
 /** Sign in (modal) + Dashboard when signed out; Dashboard + account menu when signed in. */
 function AuthActions({ className, block }: { className?: string; block?: boolean }) {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
+  const clerk = useClerk();
   const signedIn = isLoaded && isSignedIn;
   return (
     <div className={cn('items-center', block ? 'flex flex-col items-stretch gap-2' : 'flex gap-3', className)}>
       {!signedIn && (
         <SignInButton mode="modal" appearance={CLERK_SITE_APPEARANCE}>
-          <Button variant="siteGhost" size="siteSm" className="text-text">
+          <Button variant="siteGhost" size="siteSm" className="text-text" data-closes-menu>
             Sign in
           </Button>
         </SignInButton>
@@ -229,6 +230,27 @@ function AuthActions({ className, block }: { className?: string; block?: boolean
         <span className="ml-[clamp(4px,0.8vw,12px)] flex">
           <UserButton appearance={{ elements: { avatarBox: 'w-8 h-8' } }} />
         </span>
+      )}
+      {/* Phones: the header has no avatar, so the menu carries the account and sign-out */}
+      {signedIn && block && (
+        <div className="mt-4 border-t border-divider pt-4 sm:hidden">
+          <div className="mb-3 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- Clerk avatar URL */}
+            <img src={user.imageUrl} alt="" className="h-9 w-9 rounded-full" />
+            <div className="min-w-0 text-sm">
+              <div className="truncate">{user.fullName || user.username || 'Your account'}</div>
+              <div className="truncate text-neutral-700">{user.primaryEmailAddress?.emailAddress}</div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="siteSecondary" size="siteSm" data-closes-menu onClick={() => clerk.openUserProfile({ appearance: CLERK_SITE_APPEARANCE })}>
+              Account
+            </Button>
+            <Button variant="siteGhost" size="siteSm" className="text-text" data-closes-menu onClick={() => clerk.signOut({ redirectUrl: ROUTES.home })}>
+              Sign out
+            </Button>
+          </div>
+        </div>
       )}
     </div>
   );

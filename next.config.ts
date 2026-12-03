@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: '/subjects', destination: '/courses', permanent: true },
       // Footer "Practice Tests" link: practice tests live in the dashboard (public preview for guests)
       { source: '/practice', destination: '/dashboard', permanent: false },
+      // The free practice test landing page was removed: the diagnostic now starts from the dashboard
+      { source: '/sat-prep/free-practice-test', destination: '/dashboard', permanent: false },
       // Course slug cleanup (typo + uppercase): see scripts/seo-rename-course-slugs.mjs.
       // Keep these forever so old links/backlinks keep their value.
       { source: '/courses/delta-sat-ecxellence', destination: '/courses/delta-sat-excellence', permanent: true },

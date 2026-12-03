@@ -51,8 +51,20 @@ const isAdminRoute = createRouteMatcher([
   '/admin(.*)',
 ]);
 
+// Everything that needs an account. Any other path is public, so a mistyped or
+// old URL shows the 404 page instead of the sign-in page.
+const isPrivateArea = createRouteMatcher([
+  '/dashboard(.*)',
+  '/profile(.*)',
+  '/settings(.*)',
+  '/admin(.*)',
+  '/payment(.*)',
+  '/api(.*)',
+  '/trpc(.*)',
+]);
+
 export default clerkMiddleware(async (auth, req) => {
-  if (!isPublicRoute(req)) {
+  if (isPrivateArea(req) && !isPublicRoute(req)) {
     await auth.protect();
   }
 

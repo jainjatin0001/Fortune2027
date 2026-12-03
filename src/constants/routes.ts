@@ -16,7 +16,6 @@ export const ROUTES = {
   codingTrack: (id: string) => `/coding#${id}`,
 
   // Practice (free tools)
-  diagnostic: '/sat-prep/free-practice-test',
   satPractice: '/sat-prep/practice-questions',
   /** Free practice with a section and skill preselected (from a lesson's "Practise this skill"). */
   satPracticeSkill: (section: string, skill: string) => `/sat-prep/practice-questions?section=${section}&skill=${skill}#practice`,

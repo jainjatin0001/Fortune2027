@@ -26,10 +26,10 @@ const PRESETS = {
     submitLabel: 'Send Message',
     messageRows: 3,
   },
-  /** Pricing page "Get Started" for custom rates. */
+  /** "Book a session" on the plan cards (pricing and high-school pages). */
   pricing: {
-    title: 'Get Started',
-    description: "Tell us about your needs and we'll get back to you with accurate pricing.",
+    title: 'Book a session',
+    description: "Tell us the subject and a few times that suit you. We'll match a tutor and confirm your first session.",
     subjectPrefix: 'Rate/Pricing Query',
     success: 'Thanks for reaching out. Our team will contact you within 24 hours.',
     successTitle: "We'll be in touch!",
@@ -38,6 +38,20 @@ const PRESETS = {
     messagePlaceholder: 'Tell us about your goals and current level...',
     fallbackMessage: 'Looking for guidance on',
     submitLabel: 'Send Message',
+    messageRows: 3,
+  },
+  /** Coding page "Book a free trial lesson". */
+  trial: {
+    title: 'Book a free trial lesson',
+    description: "A free one-to-one coding lesson with a mentor. Tell us the student's level and we'll suggest a time.",
+    subjectPrefix: 'Trial Lesson Request',
+    success: 'Thanks. A mentor will email you within 24 hours to fix a time for the trial lesson.',
+    successTitle: "We'll be in touch!",
+    courseLabel: 'Course / Subject',
+    coursePlaceholder: 'e.g. Python, Web development',
+    messagePlaceholder: "Student's grade, any coding they've done, and days or times that suit you...",
+    fallbackMessage: 'Free trial lesson for',
+    submitLabel: 'Request trial lesson',
     messageRows: 3,
   },
   /** Careers page applications. */
@@ -66,6 +80,8 @@ type ContactModalProps = {
   /** Pre-fills the "Course / Subject" (or "Role") field, e.g. "SAT Prep". */
   defaultCourse?: string;
   preset?: Preset;
+  /** The plan the visitor picked, e.g. "Scholar · $429 / month": shown in the pop-up and sent with the message. */
+  plan?: string;
 };
 
 /**
@@ -74,13 +90,13 @@ type ContactModalProps = {
  * theme colours that work in dark mode. The form unmounts when closed, so it
  * starts fresh each time.
  */
-export function ContactModal({ open, onOpenChange, defaultCourse = '', preset = 'advisor' }: ContactModalProps) {
+export function ContactModal({ open, onOpenChange, defaultCourse = '', preset = 'advisor', plan }: ContactModalProps) {
   const copy = PRESETS[preset];
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {/* site-tokens: the dialog portals outside .site, so it needs the public-site tokens itself */}
       <DialogContent className="site-tokens max-w-md rounded-[7px] border-divider bg-bg p-6 shadow-lg sm:p-8">
-        <ContactForm copy={copy} defaultCourse={defaultCourse} onDone={() => onOpenChange(false)} />
+        <ContactForm copy={copy} defaultCourse={defaultCourse} plan={plan} onDone={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   );
@@ -89,10 +105,12 @@ export function ContactModal({ open, onOpenChange, defaultCourse = '', preset = 
 function ContactForm({
   copy,
   defaultCourse,
+  plan,
   onDone,
 }: {
   copy: (typeof PRESETS)[Preset];
   defaultCourse: string;
+  plan?: string;
   onDone: () => void;
 }) {
   const id = useId();
@@ -115,8 +133,10 @@ function ContactForm({
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          subject: `${copy.subjectPrefix} — ${form.course || 'General'}`,
-          message: form.message || `${copy.fallbackMessage}: ${form.course || 'General'}`,
+          subject: [copy.subjectPrefix, plan, form.course || 'General'].filter(Boolean).join(' — '),
+          message: [plan && `Plan: ${plan}`, form.message || `${copy.fallbackMessage}: ${form.course || 'General'}`]
+            .filter(Boolean)
+            .join('\n\n'),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -151,6 +171,11 @@ function ContactForm({
       <div className="mb-6 pr-8">
         <DialogTitle className="font-heading text-[30px] font-normal leading-tight">{copy.title}</DialogTitle>
         <DialogDescription className="mt-1 text-sm text-neutral-700">{copy.description}</DialogDescription>
+        {plan && (
+          <p className="mb-0 mt-3 border-l-2 border-accent pl-3 text-sm">
+            <span className="text-neutral-700">Plan:</span> {plan}
+          </p>
+        )}
       </div>
 
       {status === 'error' && (

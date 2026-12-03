@@ -13,7 +13,6 @@ type Entry = MetadataRoute.Sitemap[number];
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Entry['changeFrequency'] }[] = [
   { path: ROUTES.home, priority: 1, changeFrequency: 'weekly' },
   { path: ROUTES.satPrep, priority: 0.9, changeFrequency: 'weekly' },
-  { path: ROUTES.diagnostic, priority: 0.9, changeFrequency: 'monthly' },
   { path: ROUTES.satPractice, priority: 0.9, changeFrequency: 'monthly' },
   { path: ROUTES.satFreeCourses, priority: 0.9, changeFrequency: 'weekly' },
   // Free courses with written lessons, and each lesson (outline-only courses stay out until they have content)

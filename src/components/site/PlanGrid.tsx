@@ -59,7 +59,8 @@ function PlanCard({
  */
 export function PlanGrid({ bookOnly, course }: { bookOnly?: boolean; course?: string } = {}) {
   const { requireAuth, openAuth } = useAuthPopup();
-  const [contactOpen, setContactOpen] = useState(false);
+  // The plan whose "Book a session" was clicked; null = pop-up closed
+  const [bookingPlan, setBookingPlan] = useState<string | null>(null);
   const [loadingPlan, setLoadingPlan] = useState<PricingPlan['id'] | null>(null);
   const [error, setError] = useState(false);
 
@@ -91,7 +92,13 @@ export function PlanGrid({ bookOnly, course }: { bookOnly?: boolean; course?: st
   const ctaClass = 'mt-2 w-full';
   return (
     <>
-      <ContactModal open={contactOpen} onOpenChange={setContactOpen} preset="pricing" defaultCourse={course} />
+      <ContactModal
+        open={bookingPlan !== null}
+        onOpenChange={(open) => !open && setBookingPlan(null)}
+        preset="pricing"
+        defaultCourse={course}
+        plan={bookingPlan ?? undefined}
+      />
       <div className="grid gap-px border border-divider bg-divider sm:grid-cols-2 xl:grid-cols-4">
         <PlanCard
           name="Pay as you go"
@@ -101,7 +108,7 @@ export function PlanGrid({ bookOnly, course }: { bookOnly?: boolean; course?: st
           rate="No commitment"
           features={PAY_AS_YOU_GO_FEATURES}
           cta={
-            <Button variant="sitePrimary" size="site" className={ctaClass} onClick={() => setContactOpen(true)}>
+            <Button variant="sitePrimary" size="site" className={ctaClass} onClick={() => setBookingPlan(`Pay as you go · $${HOURLY_RATE} / hour`)}>
               Book a session
             </Button>
           }
@@ -118,7 +125,12 @@ export function PlanGrid({ bookOnly, course }: { bookOnly?: boolean; course?: st
             features={plan.features}
             cta={
               bookOnly ? (
-                <Button variant="sitePrimary" size="site" className={ctaClass} onClick={() => setContactOpen(true)}>
+                <Button
+                  variant="sitePrimary"
+                  size="site"
+                  className={ctaClass}
+                  onClick={() => setBookingPlan(`${plan.name} · $${plan.price} / month`)}
+                >
                   Book a session
                 </Button>
               ) : (

@@ -25,7 +25,7 @@ export default function CodingPage() {
         title="Learn Python by building things, one to one."
         lead="Live online coding lessons for high school students, from a first program to data science, machine learning and web apps. Every track ends in a project the student can show."
         actions={
-          <ContactModalButton preset="advisor" defaultCourse="Coding" variant="sitePrimary" size="siteLg">
+          <ContactModalButton preset="trial" defaultCourse="Coding" variant="sitePrimary" size="siteLg">
             Book a free trial lesson
           </ContactModalButton>
         }

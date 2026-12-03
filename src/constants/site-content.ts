@@ -568,27 +568,6 @@ export const PLAN_COMPARISON: { label: string; values: [string, string, string] 
   { label: 'Study roadmap', values: ['—', '—', 'Updated monthly'] },
 ];
 
-/* Free diagnostic landing (/sat-prep/free-practice-test) */
-
-export const DIAGNOSTIC_PAGE = {
-  meta: {
-    title: 'Free Digital SAT Practice Test (Full Length)',
-    description:
-      'Take a free full-length digital SAT practice test in a real exam interface, with Desmos, module timers and a score report by skill domain. Then review it with a tutor for free.',
-  },
-  kicker: 'Free · about 2 hours 14 minutes',
-  title: 'Free full-length digital SAT practice test.',
-  lead: 'Take a complete SAT under real timing, in an interface that matches test day. Your score report shows all eight skill domains, and a tutor will go through it with you for free.',
-  ctaSignedOut: 'Create a free account and start',
-  ctaSignedIn: 'Start the practice test',
-  note: 'No card. You can pause between modules and resume later.',
-  features: [
-    { title: 'Real exam layout', text: 'Two modules per section, module timers, Desmos, the reference sheet, mark for review and the 10-minute break.' },
-    { title: 'Score report', text: 'An estimated 400–1600 score with a breakdown by domain and every answer explained.' },
-    { title: 'Free tutor review', text: 'Book a 20-minute call to go over the results and decide on a test date and target.' },
-  ] as Step[],
-};
-
 /* Status pages (errors, payment results, 404) */
 
 export const STATUS_PAGES = {
@@ -660,7 +639,7 @@ export const PRE_FOOTER_CTA = {
   primary: { label: 'Start free', href: ROUTES.satPractice } as SiteLink,
   secondary: 'Book a consultation',
   /** Pages that already end in their own call to action. */
-  hiddenOn: [ROUTES.contact, ROUTES.diagnostic, ROUTES.satPractice, ROUTES.satCalculator, ROUTES.actCalculator] as string[],
+  hiddenOn: [ROUTES.contact, ROUTES.satPractice, ROUTES.satCalculator, ROUTES.actCalculator] as string[],
   /** Pages with their own wording; missing fields fall back to the defaults above. */
   byPath: {
     [ROUTES.highSchool]: {
