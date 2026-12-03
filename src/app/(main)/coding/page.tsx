@@ -3,10 +3,10 @@ import { pageMetadata } from '@/lib/seo';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { PageHero } from '@/components/site/PageHero';
-import { Plate } from '@/components/site/Plate';
+import { CodeProject } from '@/components/site/CodeProject';
 import { Section } from '@/components/site/Section';
 import { NumberedList } from '@/components/site/NumberedList';
-import { ROUTES, CODING_TRACKS } from '@/constants';
+import { ROUTES, CODING_PROJECT_SAMPLE, CODING_TRACKS } from '@/constants';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Coding Classes for Teens: Python, AI & Web Development',
@@ -29,7 +29,7 @@ export default function CodingPage() {
             Book a free trial lesson
           </ContactModalButton>
         }
-        aside={<Plate label="screenshot · a student's finished project" className="min-h-[300px] lg:min-h-[400px]" />}
+        aside={<CodeProject project={CODING_PROJECT_SAMPLE} />}
       />
 
       <Section className="pb-24">

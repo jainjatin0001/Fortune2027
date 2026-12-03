@@ -3,11 +3,11 @@ import { pageMetadata } from '@/lib/seo';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { PageHero } from '@/components/site/PageHero';
-import { Plate } from '@/components/site/Plate';
+import { ApScoreCard } from '@/components/site/ApScoreCard';
 import { Section } from '@/components/site/Section';
 import { Steps } from '@/components/site/Steps';
 import { LinkButton } from '@/components/site/LinkButton';
-import { ROUTES, AP_SUBJECTS, AP_SUBJECTS_COPY, AP_SCHOOL_YEAR } from '@/constants';
+import { ROUTES, AP_SCORE_CARD, AP_SUBJECTS, AP_SUBJECTS_COPY, AP_SCHOOL_YEAR } from '@/constants';
 
 export const metadata: Metadata = pageMetadata({
   title: 'AP Exam Prep & Online AP Tutoring',
@@ -34,7 +34,7 @@ export default function APPage() {
             <LinkButton href={ROUTES.pricing} variant="secondary" size="lg">Tutoring plans</LinkButton>
           </>
         }
-        aside={<Plate label="photo · tutor working through an FRQ" className="min-h-[300px] lg:min-h-[400px]" />}
+        aside={<ApScoreCard card={AP_SCORE_CARD} />}
       />
 
       <Section id="subjects" className="scroll-mt-24 pb-[88px]">

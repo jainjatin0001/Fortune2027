@@ -352,11 +352,58 @@ export const AP_SUBJECTS_COPY = {
   title: 'Subjects we tutor',
   intro: (n: number) => `${n} AP subjects across math, science, economics and psychology, following your school's course through to the May exam.`,
 };
+/** AP prep hero: score report card (AP scores run 1–5; a 5 or 4 commonly earns college credit). */
+export const AP_SCORE_CARD = {
+  kicker: 'AP score report',
+  title: 'May exam results',
+  overall: 5,
+  overallLabel: 'Highest score',
+  subjects: [
+    { name: 'Calculus BC', score: 5 },
+    { name: 'Physics C: Mechanics', score: 5 },
+    { name: 'Chemistry', score: 4 },
+    { name: 'Statistics', score: 5 },
+    { name: 'Macroeconomics', score: 5 },
+  ],
+  scale: 'Scores run from 1 to 5',
+  credit: 'College credit earned',
+};
+
 export const AP_SCHOOL_YEAR: Step[] = [
   { label: 'Sep – Dec', title: 'Keep up with class', text: 'Weekly sessions that follow the units your teacher is covering, plus homework help.' },
   { label: 'Jan – Mar', title: 'Close the gaps', text: 'Unit tests in AP style show which topics need another pass before review season.' },
   { label: 'Apr – May', title: 'Exam review', text: 'Timed multiple-choice sets and free-response practice scored against the published rubrics.' },
 ];
+/** Coding hero: a student's finished Python project (code, terminal output and the chart it saves). Illustrative data. */
+export const CODING_PROJECT_SAMPLE = {
+  file: 'weather_trends.py',
+  code: `import pandas as pd
+import matplotlib.pyplot as plt
+
+# Daily readings from the school weather station
+df = pd.read_csv("station_2025.csv", parse_dates=["date"])
+df["month"] = df["date"].dt.month
+
+monthly = df.groupby("month")["temp_c"].mean().round(1)
+warmest = monthly.idxmax()
+
+print(f"Warmest month: {warmest} ({monthly.max()} °C)")
+print(f"Days above 30 °C: {(df['temp_c'] > 30).sum()}")
+
+monthly.plot(marker="o", title="Average temperature by month")
+plt.ylabel("°C")
+plt.savefig("monthly_temps.png")`,
+  command: 'python weather_trends.py',
+  output: ['Warmest month: 7 (27.4 °C)', 'Days above 30 °C: 23'],
+  chart: {
+    file: 'monthly_temps.png',
+    title: 'Average temperature by month',
+    yLabel: '°C',
+    values: [-2.1, -0.8, 4.3, 10.6, 16.2, 22.1, 27.4, 26.0, 20.3, 12.8, 5.9, 0.4],
+  },
+  footer: 'Sample student project · Python foundations track',
+};
+
 // ids match the footer's /coding#… links (FOOTER_LINKS.coding)
 export const CODING_TRACKS: NumberedItem[] = [
   { id: 'python-foundations', title: 'Python foundations', description: 'No experience needed · Grades 8–12', detail: 'Variables to functions and files, ending in a text game or quiz app.' },

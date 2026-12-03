@@ -74,8 +74,16 @@ export default async function HomePage() {
           </AuthLinkButton>
         }
         aside={
+          // The real student dashboard (clicking it starts the free diagnostic)
           <AuthLink {...SAT_DIAGNOSTIC_LINK} aria-label="Take a free SAT diagnostic" className="block">
-            <Plate label="photo · tutor and student in a live session" priority className="min-h-[320px] lg:min-h-[480px]" />
+            <Plate
+              src="/images/site/student-dashboard-active.png"
+              alt="The Delta Tutors student dashboard: a 12-day study streak, daily goal met, SAT questions of the day, up-next practice and mock test cards, and stats for questions answered, accuracy, quiz average and latest mock test"
+              priority
+              sizes="(min-width: 1024px) 600px, 100vw"
+              // A real screenshot: keep its true colours (no photo tint)
+              className="aspect-[3/2] filter-none"
+            />
           </AuthLink>
         }
       />
@@ -125,7 +133,13 @@ export default async function HomePage() {
             Try it with the free diagnostic →
           </AuthLinkButton>
         </div>
-        <Plate label="screenshot · exam interface, Math module 2" className="min-h-[300px] lg:min-h-[400px]" />
+        <Plate
+          src="/images/site/sat-exam-math-module-2.png"
+          alt="The Delta Tutors digital SAT exam interface: Math Module 2, question 6 of 22, with a graph, four answer choices, the timer, Mark for Review, Reference and the question navigator"
+          sizes="(min-width: 1024px) 600px, 100vw"
+          // A real screenshot: keep its true colours (no photo tint)
+          className="aspect-[3/2] filter-none"
+        />
       </Section>
 
       <FamiliesSay />
