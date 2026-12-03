@@ -10,12 +10,16 @@ import { usePracticeSession, skillName } from './usePracticeSession';
 import { SkillPicker } from './SkillPicker';
 import { QuestionPlayer } from './QuestionPlayer';
 import { PracticeResults } from './PracticeResults';
+import type { SkillCourse } from '@/content/sat-free-courses';
 
 const STEP = { choose: 0, answer: 1, results: 2 } as const;
 const CTA = SAT_PRACTICE.ctaStrip;
 
-/** Free SAT practice: choose a skill → answer a set → results. No sign-up needed. */
-export function PracticeApp() {
+/**
+ * Free SAT practice: choose a skill → answer a set → results. No sign-up needed.
+ * `skillCourses` (from the server) links each skill to its free course on the results screen.
+ */
+export function PracticeApp({ skillCourses }: { skillCourses: Record<string, SkillCourse> }) {
   const session = usePracticeSession();
   const { phase, section, skill, difficulty } = session.state;
   const top = useRef<HTMLDivElement>(null);
@@ -41,7 +45,7 @@ export function PracticeApp() {
         <Stepper steps={SAT_PRACTICE.stepper} current={step} aside={aside} />
         {phase === 'choose' && <SkillPicker session={session} />}
         {phase === 'answer' && <QuestionPlayer session={session} />}
-        {phase === 'results' && <PracticeResults session={session} />}
+        {phase === 'results' && <PracticeResults session={session} skillCourses={skillCourses} />}
       </div>
 
       {/* Results has its own "What to do next" cards; elsewhere keep the main next steps one line away */}

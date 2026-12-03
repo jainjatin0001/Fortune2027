@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { EXAMS } from '@/lib/exams';
+import { EXAMS, GUEST_DASHBOARD_PATH } from '@/lib/exams';
+import { AuthLinkButton } from '@/components/site/AuthLinkButton';
 import { EXAM_TOOL_LINKS, ROUTES, ACT_SECTIONS } from '@/constants';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
@@ -20,7 +21,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 
-const calculatorHref = EXAM_TOOL_LINKS.act.find((t) => t.kind === 'calculator')!.href;
 const datesHref = EXAM_TOOL_LINKS.act.find((t) => t.kind === 'dates')!.href;
 
 export default function ACTPage() {
@@ -32,12 +32,10 @@ export default function ACTPage() {
         title="ACT prep built around the shorter, new ACT."
         lead="Live 1:1 online ACT tutoring for English, Math, Reading and optional Science, with timed section practice and score tracking."
         actions={
-          <>
-            <ContactModalButton preset="advisor" defaultCourse={EXAMS.act.contactCourse} variant="sitePrimary" size="siteLg">
-              Book a free consultation
-            </ContactModalButton>
-            <LinkButton href={calculatorHref} variant="secondary" size="lg">ACT score calculator</LinkButton>
-          </>
+          // Signed in: straight to the ACT mock test; guests: the dashboard preview with the sign-up card
+          <AuthLinkButton signedInHref={EXAMS.act.mockTestPath} signedOutHref={GUEST_DASHBOARD_PATH} size="lg">
+            Take the free diagnostic
+          </AuthLinkButton>
         }
         aside={<UpcomingDatesCard title="Upcoming ACT dates (US)" schedule={EXAMS.act.schedules[0]} allHref={datesHref} />}
       />

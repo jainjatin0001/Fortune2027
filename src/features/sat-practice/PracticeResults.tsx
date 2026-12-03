@@ -12,14 +12,15 @@ import { useAuthPopup } from '@/components/site/useAuthPopup';
 import { ROUTES, SAT_PRACTICE, SAT_SECTIONS } from '@/constants';
 import { EXAMS } from '@/lib/exams';
 import { cn } from '@/lib/utils';
+import type { SkillCourse } from '@/content/sat-free-courses';
 import { skillName, toAnswer, type PracticeSession } from './usePracticeSession';
 
 const T = SAT_PRACTICE.results;
 /** Set when a guest asks to save, so the set is saved as soon as they are signed in (popup or redirect). */
 const SAVE_FLAG = 'dt-sat-practice-save';
 
-/** Step 3: score, score by skill, next steps, answer review and saving to an account. */
-export function PracticeResults({ session }: { session: PracticeSession }) {
+/** Step 3: score, each skill with its free course, next steps, answer review and saving to an account. */
+export function PracticeResults({ session, skillCourses }: { session: PracticeSession; skillCourses: Record<string, SkillCourse> }) {
   const { state } = session;
   const { questions, reveals } = state;
   const n = questions.length;
@@ -38,38 +39,61 @@ export function PracticeResults({ session }: { session: PracticeSession }) {
   const title = state.skill === 'all' ? SAT_PRACTICE.picker.allSkills(SAT_SECTIONS.find((s) => s.key === state.section)!) : skillName(state.skill);
 
   return (
-    <div className="flex flex-col gap-14 p-5 sm:p-10">
-      <div className="grid gap-10 lg:grid-cols-2">
+    <div className="flex flex-col gap-10 p-5 sm:p-8">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
         <div>
           <p className="kicker m-0">
             {T.kicker} · {title}
           </p>
-          <p className="m-0 mt-2 font-heading text-[clamp(72px,9vw,112px)] leading-none lining-nums tabular-nums">
+          <p className="m-0 mt-2 font-heading text-[clamp(56px,7vw,84px)] leading-none lining-nums tabular-nums">
             {correct} <span className="text-neutral-500">/</span> {n}
           </p>
-          <p className="m-0 mt-4 text-lg">{T.answered(answered, n)}</p>
+          <p className="m-0 mt-3 text-[17px]">{T.answered(answered, n)}</p>
         </div>
+
+        {/* Each skill in the set, its score, and the free course that teaches it */}
         <div>
-          <p className="kicker m-0 border-b border-divider pb-3 text-[13px] text-neutral-700">{T.bySkill}</p>
+          <div className="flex items-baseline justify-between gap-3 border-b border-divider pb-2">
+            <p className="kicker m-0 text-[13px] text-neutral-700">{T.learn.title(bySkill.length === 1)}</p>
+            <Link href={ROUTES.satFreeCourses} className="link shrink-0 text-sm">
+              {T.learn.all}
+            </Link>
+          </div>
           <ul className="m-0 list-none p-0">
-            {bySkill.map((s) => (
-              <li key={s.key} className="flex items-center gap-4 border-b border-divider py-3 last:border-b-0">
-                <span className="min-w-0 flex-1 font-heading text-xl">{skillName(s.key)}</span>
-                <span className="h-1.5 w-24 shrink-0 bg-neutral-300 sm:w-40" aria-hidden>
-                  <span className="block h-full bg-accent-700" style={{ width: `${(s.correct / s.total) * 100}%` }} />
-                </span>
-                <span className="w-12 shrink-0 text-right tabular-nums">
-                  {s.correct}/{s.total}
-                </span>
-              </li>
-            ))}
+            {bySkill.map((s) => {
+              const course = skillCourses[s.key];
+              return (
+                <li key={s.key} className="border-b border-divider last:border-b-0">
+                  {course ? (
+                    <Link href={ROUTES.satFreeCourse(course.slug)} className="group flex items-center gap-4 py-3 no-underline">
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="font-heading text-xl leading-snug text-text group-hover:text-accent-700">{course.title}</span>
+                        <span className="text-sm text-neutral-700">
+                          {skillName(s.key)} · {T.learn.score(s.correct, s.total)}
+                          {course.lessons > 0 && <> · {T.learn.lessons(course.lessons)}</>}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[15px] text-accent-700">
+                        <span className="hidden sm:inline">{T.learn.cta} </span>
+                        <ArrowRight className="inline h-4 w-4" aria-hidden />
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className="flex items-center justify-between gap-4 py-3">
+                      <span className="font-heading text-xl">{skillName(s.key)}</span>
+                      <span className="text-sm text-neutral-700 tabular-nums">{T.learn.score(s.correct, s.total)}</span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
 
       <section>
-        <h3 className="mb-6 mt-0 text-[clamp(28px,3vw,36px)]">{T.nextTitle}</h3>
-        <div className="grid gap-5 md:grid-cols-3">
+        <h3 className="mb-4 mt-0 text-[clamp(24px,2.6vw,30px)]">{T.nextTitle}</h3>
+        <div className="grid gap-4 md:grid-cols-3">
           {weakest && (
             <NextCard kicker={T.again.kicker} title={T.again.title(skillName(weakest.key))} text={T.again.text} highlight>
               <button
@@ -95,7 +119,7 @@ export function PracticeResults({ session }: { session: PracticeSession }) {
 
       <section>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-          <h3 className="m-0 text-[clamp(28px,3vw,36px)]">{T.reviewTitle}</h3>
+          <h3 className="m-0 text-[clamp(24px,2.6vw,30px)]">{T.reviewTitle}</h3>
           <span className="text-[15px] text-neutral-700">{T.reviewAside}</span>
         </div>
         <ol className="m-0 list-none border-t border-divider p-0">
@@ -107,7 +131,7 @@ export function PracticeResults({ session }: { session: PracticeSession }) {
                 <button
                   type="button"
                   onClick={() => session.review(i)}
-                  className="flex w-full items-center gap-6 px-2 py-4 text-left hover:bg-neutral-100 sm:px-4"
+                  className="flex w-full items-center gap-6 px-2 py-3 text-left hover:bg-neutral-100 sm:px-4"
                 >
                   <span className="w-6 shrink-0 font-heading text-lg text-neutral-700 tabular-nums">{i + 1}</span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -152,10 +176,10 @@ function NextCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn('flex flex-col gap-2 border p-6', highlight ? 'border-accent bg-accent-100' : outlined ? 'border-accent' : 'border-divider')}>
-      <p className={cn('m-0 text-[13px] uppercase tracking-[0.12em]', highlight ? 'text-accent-900' : 'text-neutral-700')}>{kicker}</p>
-      <p className="m-0 font-heading text-[28px] leading-tight">{title}</p>
-      <p className="m-0 mb-3 flex-1 text-[15px]">{text}</p>
+    <div className={cn('flex flex-col gap-1.5 border p-5', highlight ? 'border-accent bg-accent-100' : outlined ? 'border-accent' : 'border-divider')}>
+      <p className={cn('m-0 text-[12px] uppercase tracking-[0.12em]', highlight ? 'text-accent-900' : 'text-neutral-700')}>{kicker}</p>
+      <p className="m-0 font-heading text-[22px] leading-tight">{title}</p>
+      <p className="m-0 mb-2 flex-1 text-[14px] leading-snug text-neutral-700">{text}</p>
       <div>{children}</div>
     </div>
   );

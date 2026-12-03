@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { EXAMS } from '@/lib/exams';
 import { getProgramCourses } from '@/lib/courses';
-import { ROUTES, SAT_SECTIONS, SAT_HOW_WE_PREPARE, SAT_FAQ } from '@/constants';
+import { ROUTES, SAT_DIAGNOSTIC_LINK, SAT_SECTIONS, SAT_HOW_WE_PREPARE, SAT_FAQ } from '@/constants';
+import { AuthLinkButton } from '@/components/site/AuthLinkButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { PageHero } from '@/components/site/PageHero';
 import { UpcomingDatesCard } from '@/components/site/UpcomingDatesCard';
@@ -35,10 +36,9 @@ export default async function SATPage() {
         title="Digital SAT prep with a tutor who reads every practice test."
         lead="Live 1:1 online SAT tutoring, full-length timed tests in a real exam layout, and a study plan built around your test date."
         actions={
-          <>
-            <LinkButton href={ROUTES.diagnostic} size="lg">Take the free diagnostic</LinkButton>
-            <LinkButton href={ROUTES.pricing} variant="secondary" size="lg">Tutoring plans</LinkButton>
-          </>
+          <AuthLinkButton signedInHref={SAT_DIAGNOSTIC_LINK.href} signedOutHref={SAT_DIAGNOSTIC_LINK.signedOutHref} size="lg">
+            Take the free diagnostic
+          </AuthLinkButton>
         }
         aside={<UpcomingDatesCard title="Upcoming SAT dates" schedule={EXAMS.sat.schedules[0]} allHref={ROUTES.satDates} />}
       />

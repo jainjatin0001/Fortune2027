@@ -81,7 +81,8 @@ export default function HighSchoolPage() {
 
       <Section id="plans" className="scroll-mt-24">
         <SectionHead title={P.plans.title} aside={P.plans.aside} />
-        <PlanGrid />
+        {/* Booking only here: every plan opens the contact pop-up instead of Stripe checkout */}
+        <PlanGrid bookOnly course="High school subjects" />
       </Section>
 
       <Faq title={P.faqTitle} items={P.faq} />

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { CONTACT_EMAIL, CONTACT_PHONE, HOURLY_RATE, ROUTES, SAT_PRACTICE as P, SAT_SECTIONS } from '@/constants';
-import { EXAMS } from '@/lib/exams';
+import { CONTACT_EMAIL, CONTACT_PHONE, HOURLY_RATE, ROUTES, SAT_DIAGNOSTIC_LINK, SAT_PRACTICE as P, SAT_SECTIONS } from '@/constants';
 import { SAT_SCHEDULE } from '@/lib/exams/sat-dates';
 import { formatTestDate, todayIn } from '@/lib/exams/dates';
 import { ContactModalButton } from '@/components/shared/ContactModalButton';
@@ -13,8 +12,9 @@ import { LevelTable } from '@/components/site/LevelTable';
 import { Steps } from '@/components/site/Steps';
 import { Faq } from '@/components/site/Faq';
 import { LinkButton } from '@/components/site/LinkButton';
-import { AuthGateLink } from '@/components/site/AuthGateLink';
+import { AuthLinkButton } from '@/components/site/AuthLinkButton';
 import { PracticeApp } from '@/features/sat-practice/PracticeApp';
+import { freeCourseBySkill } from '@/content/sat-free-courses';
 import { ContactForm } from '../../contact/ContactForm';
 
 export const metadata: Metadata = pageMetadata({ ...P.meta, path: ROUTES.satPractice });
@@ -42,20 +42,15 @@ export default function SatPracticePage() {
         title={P.hero.title}
         lead={P.hero.lead}
         actions={
-          <>
-            <LinkButton href={PRACTICE_ANCHOR} size="lg">
-              {P.hero.primary}
-            </LinkButton>
-            <AuthGateLink href={EXAMS.sat.mockTestPath} variant="secondary" size="siteLg">
-              {P.hero.secondary}
-            </AuthGateLink>
-          </>
+          <AuthLinkButton signedInHref={SAT_DIAGNOSTIC_LINK.href} signedOutHref={SAT_DIAGNOSTIC_LINK.signedOutHref} size="lg">
+            {P.hero.primary}
+          </AuthLinkButton>
         }
         aside={<NumberedCard kicker={P.howItWorks.kicker} steps={P.howItWorks.steps} note={P.howItWorks.note} />}
       />
 
       <Section id="practice" className="scroll-mt-24 pb-24">
-        <PracticeApp />
+        <PracticeApp skillCourses={freeCourseBySkill()} />
       </Section>
 
       <Section className="pb-24">
@@ -101,9 +96,8 @@ export default function SatPracticePage() {
             {
               ...account,
               cta: (
-                <AuthGateLink href={ROUTES.dashboard} variant="primary">
-                  {P.levels.ctas.account}
-                </AuthGateLink>
+                // /dashboard itself handles both: the student's dashboard, or the greyed preview with the sign-up card
+                <LinkButton href={ROUTES.dashboard}>{P.levels.ctas.account}</LinkButton>
               ),
             },
             {

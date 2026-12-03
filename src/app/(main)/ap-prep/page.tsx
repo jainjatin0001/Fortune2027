@@ -7,7 +7,7 @@ import { Plate } from '@/components/site/Plate';
 import { Section } from '@/components/site/Section';
 import { Steps } from '@/components/site/Steps';
 import { LinkButton } from '@/components/site/LinkButton';
-import { ROUTES, AP_SUBJECTS, AP_SCHOOL_YEAR } from '@/constants';
+import { ROUTES, AP_SUBJECTS, AP_SUBJECTS_COPY, AP_SCHOOL_YEAR } from '@/constants';
 
 export const metadata: Metadata = pageMetadata({
   title: 'AP Exam Prep & Online AP Tutoring',
@@ -38,12 +38,14 @@ export default function APPage() {
       />
 
       <Section id="subjects" className="scroll-mt-24 pb-[88px]">
-        <h2 className="section-title mb-7">Subjects we tutor</h2>
-        <ul className="m-0 grid list-none border-t border-divider p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
-          {AP_SUBJECTS.map((s) => (
-            <li key={s.name} className="flex items-baseline justify-between gap-3 border-b border-divider py-[18px] pr-5">
-              <span className="font-heading text-[22px]">AP {s.name}</span>
-              <span className="text-[13px] text-neutral-700">{s.group}</span>
+        <h2 className="section-title">{AP_SUBJECTS_COPY.title}</h2>
+        <p className="mb-8 mt-3 max-w-[640px] text-neutral-700">{AP_SUBJECTS_COPY.intro(AP_SUBJECTS.length)}</p>
+        {/* Columns read top to bottom, A–Z, and balance their lengths */}
+        <ul className="m-0 list-none gap-x-10 p-0 sm:columns-2 lg:columns-3">
+          {AP_SUBJECTS.map((name) => (
+            <li key={name} className="flex break-inside-avoid items-baseline gap-3 border-b border-divider py-3.5">
+              <span className="kicker shrink-0 text-[11px]">AP</span>
+              <span className="font-heading text-[19px] leading-snug">{name}</span>
             </li>
           ))}
         </ul>

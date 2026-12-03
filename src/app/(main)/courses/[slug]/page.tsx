@@ -5,7 +5,6 @@ import { prisma } from '@/lib/prisma';
 import { pageMetadata, toPlainText, courseJsonLd } from '@/lib/seo';
 import { formatPrice } from '@/lib/utils';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { ContactModalButton } from '@/components/shared/ContactModalButton';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { Plate } from '@/components/site/Plate';
 import { EnrollButton } from './EnrollButton';
@@ -206,11 +205,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           <span className="text-neutral-700 line-through tabular-nums">{formatPrice(comparePrice).replace(/\.00$/, '')}</span>
         )}
       </div>
-      <span className="text-sm text-neutral-700">{course.isFree ? 'Free to enrol' : 'One-time payment · secure checkout by Stripe'}</span>
-      <EnrollButton courseId={course.id} isFree={course.isFree} />
-      <ContactModalButton preset="advisor" defaultCourse={course.title} variant="siteSecondary" size="siteSm">
-        Ask a question first
-      </ContactModalButton>
+      <span className="text-sm text-neutral-700">{course.isFree ? 'Free to enrol' : 'One-time payment'}</span>
+      <EnrollButton courseId={course.id} courseTitle={course.title} isFree={course.isFree} />
       {includes.length > 0 && (
         <ul className="m-0 mt-2 list-none border-b border-divider p-0 text-sm">
           {includes.map((item) => (

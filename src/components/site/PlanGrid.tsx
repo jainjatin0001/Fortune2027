@@ -52,8 +52,12 @@ function PlanCard({
   );
 }
 
-/** Pay-as-you-go plus the monthly plans. Plan buttons start Stripe checkout; pay-as-you-go opens the contact pop-up. */
-export function PlanGrid() {
+/**
+ * Pay-as-you-go plus the monthly plans. Pay-as-you-go opens the contact pop-up.
+ * Plan buttons start Stripe checkout, or with `bookOnly` say "Book a session" and open the contact pop-up
+ * too (no checkout, no sign-in), pre-filled with `course`.
+ */
+export function PlanGrid({ bookOnly, course }: { bookOnly?: boolean; course?: string } = {}) {
   const { requireAuth, openAuth } = useAuthPopup();
   const [contactOpen, setContactOpen] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<PricingPlan['id'] | null>(null);
@@ -87,7 +91,7 @@ export function PlanGrid() {
   const ctaClass = 'mt-2 w-full';
   return (
     <>
-      <ContactModal open={contactOpen} onOpenChange={setContactOpen} preset="pricing" />
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} preset="pricing" defaultCourse={course} />
       <div className="grid gap-px border border-divider bg-divider sm:grid-cols-2 xl:grid-cols-4">
         <PlanCard
           name="Pay as you go"
@@ -113,15 +117,21 @@ export function PlanGrid() {
             popular={plan.isPopular}
             features={plan.features}
             cta={
-              <Button
-                variant="sitePrimary"
-                size="site"
-                className={ctaClass}
-                disabled={loadingPlan !== null}
-                onClick={() => checkout(plan.id)}
-              >
-                {loadingPlan === plan.id ? <Loader2 className="h-4 w-4 animate-spin" aria-label="Loading" /> : `Choose ${plan.name}`}
-              </Button>
+              bookOnly ? (
+                <Button variant="sitePrimary" size="site" className={ctaClass} onClick={() => setContactOpen(true)}>
+                  Book a session
+                </Button>
+              ) : (
+                <Button
+                  variant="sitePrimary"
+                  size="site"
+                  className={ctaClass}
+                  disabled={loadingPlan !== null}
+                  onClick={() => checkout(plan.id)}
+                >
+                  {loadingPlan === plan.id ? <Loader2 className="h-4 w-4 animate-spin" aria-label="Loading" /> : `Choose ${plan.name}`}
+                </Button>
+              )
             }
           />
         ))}

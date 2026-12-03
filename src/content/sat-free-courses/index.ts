@@ -37,3 +37,15 @@ export const freeCourseNav = (): FreeCourseNavSection[] =>
     title: s.title,
     courses: s.courses.map((c) => ({ slug: c.slug, title: c.title, tagline: c.tagline, lessons: writtenLessons(c).length })),
   }));
+
+/** Free course for one practice skill (practice results link "Learn it properly"). Light data only. */
+export type SkillCourse = { slug: string; title: string; lessons: number };
+
+/** practiceSkill → its free course; the first course wins (SAT Algebra before SAT Desmos, which reuses "algebra"). */
+export const freeCourseBySkill = (): Record<string, SkillCourse> => {
+  const map: Record<string, SkillCourse> = {};
+  for (const c of FREE_SAT_COURSES.flatMap((s) => s.courses)) {
+    if (c.practiceSkill && !map[c.practiceSkill]) map[c.practiceSkill] = { slug: c.slug, title: c.title, lessons: writtenLessons(c).length };
+  }
+  return map;
+};

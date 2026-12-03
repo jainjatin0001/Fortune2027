@@ -120,7 +120,7 @@ export const TEST_PREP_MENU: NavColumn[] = [
       title: 'High school',
       href: ROUTES.highSchool,
       note: `Grades ${HIGH_SCHOOL_GRADES.label}`,
-      links: [{ label: 'Coding & Programming', href: ROUTES.coding }],
+      links: [],
     },
   },
   {
@@ -330,20 +330,28 @@ export const ACT_SECTIONS = [
   { name: 'Reading', questions: 36, minutes: 40, tests: 'Comprehension across prose, social science, humanities, natural science' },
   { name: 'Science', questions: 40, minutes: 40, tests: 'Data interpretation, experiments, conflicting viewpoints', optional: true },
 ];
-export const AP_SUBJECTS: { name: string; group: string }[] = [
-  { name: 'Calculus AB', group: 'Math' },
-  { name: 'Calculus BC', group: 'Math' },
-  { name: 'Precalculus', group: 'Math' },
-  { name: 'Statistics', group: 'Math' },
-  { name: 'Physics 1', group: 'Science' },
-  { name: 'Physics C: Mechanics', group: 'Science' },
-  { name: 'Chemistry', group: 'Science' },
-  { name: 'Biology', group: 'Science' },
-  { name: 'Computer Science A', group: 'Computer science' },
-  { name: 'Computer Science Principles', group: 'Computer science' },
-  { name: 'English Language', group: 'English' },
-  { name: 'US History', group: 'History' },
+/** AP subjects we tutor: math, sciences, economics and psychology (AP prep "Subjects we tutor"), alphabetical. Names without the "AP" prefix. */
+export const AP_SUBJECTS: string[] = [
+  'Biology',
+  'Calculus AB',
+  'Calculus BC',
+  'Chemistry',
+  'Environmental Science',
+  'Macroeconomics',
+  'Microeconomics',
+  'Physics 1: Algebra-Based',
+  'Physics 2: Algebra-Based',
+  'Physics C: Electricity and Magnetism',
+  'Physics C: Mechanics',
+  'Precalculus',
+  'Psychology',
+  'Statistics',
 ];
+
+export const AP_SUBJECTS_COPY = {
+  title: 'Subjects we tutor',
+  intro: (n: number) => `${n} AP subjects across math, science, economics and psychology, following your school's course through to the May exam.`,
+};
 export const AP_SCHOOL_YEAR: Step[] = [
   { label: 'Sep – Dec', title: 'Keep up with class', text: 'Weekly sessions that follow the units your teacher is covering, plus homework help.' },
   { label: 'Jan – Mar', title: 'Close the gaps', text: 'Unit tests in AP style show which topics need another pass before review season.' },
@@ -613,6 +621,11 @@ export const PRE_FOOTER_CTA = {
       primary: { label: 'Book a free consultation', href: ROUTES.contactFor('High school subjects') },
       secondary: 'Send a message',
     },
+    [ROUTES.coding]: {
+      title: "Tell us the student's level and goals. We'll match a mentor and suggest a track.",
+      primary: { label: 'Book a free consultation', href: ROUTES.contactFor('Coding') },
+      secondary: 'Send a message',
+    },
   } as Record<string, { title?: string; primary?: SiteLink; secondary?: string }>,
 };
 
@@ -760,8 +773,8 @@ export const SAT_PRACTICE = {
     kicker: 'Free digital SAT practice · No sign-up needed',
     title: 'Practise the SAT one skill at a time.',
     lead: "Choose a section and a skill, answer a short set of questions in the digital SAT format, and read a full explanation after each one. At the end you'll see how you did and what to practise next.",
-    primary: 'Start practising',
-    secondary: 'Take a full mock test',
+    /** Free SAT diagnostic (SAT_DIAGNOSTIC_LINK): mock test when signed in, dashboard preview otherwise. */
+    primary: 'Take the free diagnostic',
   },
   howItWorks: {
     kicker: 'How practice works',
@@ -811,7 +824,7 @@ export const SAT_PRACTICE = {
     correctAnswer: 'Correct answer:',
     explanation: 'Explanation',
     setLabel: 'Your set',
-    legend: { correct: 'Correct', incorrect: 'Incorrect', current: 'Current', marked: 'Marked' },
+    legend: { answered: 'Answered', correct: 'Correct', incorrect: 'Incorrect', current: 'Current', marked: 'Marked' },
     scoreLabel: 'Score so far',
     calculator: 'Open Desmos calculator',
     finish: 'Finish and see results',
@@ -831,7 +844,15 @@ export const SAT_PRACTICE = {
     kicker: 'Set complete',
     answered: (a: number, n: number) =>
       a === n ? `You answered all ${n} questions.` : `You answered ${a} of ${n} questions. Unanswered questions count as incorrect.`,
-    bySkill: 'By skill',
+    /** Right side of the results header: each skill in the set with its score and its free course. */
+    learn: {
+      kicker: 'Learn it properly',
+      title: (one: boolean) => (one ? 'Free course for this skill' : 'Free courses for these skills'),
+      score: (c: number, t: number) => `${c}/${t} correct`,
+      lessons: (n: number) => `${n} lessons`,
+      cta: 'Open course',
+      all: 'All free SAT courses',
+    },
     nextTitle: 'What to do next',
     again: {
       kicker: 'Recommended',
@@ -885,7 +906,7 @@ export const SAT_PRACTICE = {
       { label: 'Full-length mock tests', values: [false, true, true] },
       { label: 'Live 1:1 sessions and a study plan', values: [false, false, true] },
     ],
-    ctas: { practise: 'Practise now', account: 'Create free account', consult: 'Book a consultation' },
+    ctas: { practise: 'Practise now', account: 'Dashboard', consult: 'Book a consultation' },
   },
   routine: {
     title: 'A weekly routine that raises scores',

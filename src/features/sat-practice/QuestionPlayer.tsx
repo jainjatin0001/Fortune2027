@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Calculator, ChevronDown, Flag, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,6 +23,8 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
   const { state, q, draft, reveal, loading, checking, finishing, error } = session;
   const busy = checking || finishing;
   const [calcOpen, setCalcOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useKeepQuestionInView(root, state.current);
   usePreloadImages(state.questions.flatMap((x) => [x.statement, x.passage, ...x.options.map((o) => o.content)]));
 
   if (loading || (!q && !error)) {
@@ -64,9 +66,9 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
   };
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
-      {/* Question */}
-      <div className="min-w-0">
+    <div ref={root} className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
+      {/* Question. A steady minimum height keeps the box (and Check / Next) from jumping between short and long questions. */}
+      <div className="flex min-h-[min(640px,calc(100svh-160px))] min-w-0 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="tag tag-neutral">{section.name}</span>
@@ -90,7 +92,7 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
           <div className="h-full bg-accent-700 transition-[width]" style={{ width: `${((i + 1) / n) * 100}%` }} />
         </div>
 
-        <div className="flex flex-col gap-5 px-5 py-6 sm:px-8">
+        <div className="flex flex-1 flex-col gap-5 px-5 py-6 sm:px-8">
           {q.passage && <RichContent html={q.passage} className="border-l-2 border-divider pl-5" />}
           <RichContent html={q.statement} className="text-[17px]" />
 
@@ -172,8 +174,8 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
             <p className="m-0 text-[15px] text-neutral-700">{typed ? T.typePrompt : T.choosePrompt}</p>
           )}
 
-          {/* Sticks to the bottom of the screen on long questions so Check / Next are always in reach */}
-          <div className="sticky bottom-0 z-10 -mx-5 -mb-6 flex items-center justify-between gap-2 border-t border-divider bg-bg px-5 py-3 sm:-mx-8 sm:gap-3 sm:px-8">
+          {/* Pinned to the bottom of the box (same spot every question); sticks to the screen bottom on long questions */}
+          <div className="sticky bottom-0 z-10 -mx-5 -mb-6 mt-auto flex items-center justify-between gap-2 border-t border-divider bg-bg px-5 py-3 sm:-mx-8 sm:gap-3 sm:px-8">
             <Button variant="siteGhost" size="site" className="px-3 sm:px-6" disabled={i === 0} onClick={() => session.goTo(i - 1)}>
               <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="sr-only sm:not-sr-only">{T.previous}</span>
             </Button>
@@ -219,20 +221,24 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
             <ol className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {state.questions.map((x, k) => {
                 const r = state.reveals[x.id];
+                const d = state.drafts[x.id];
+                // Answered but not checked yet: its own colour, so the student sees what's done vs skipped
+                const answered = !r && !!d && (d.selected.length > 0 || d.text.trim() !== '');
                 return (
                   <li key={x.id}>
                     <button
                       type="button"
                       onClick={() => session.goTo(k)}
                       aria-current={k === i ? 'step' : undefined}
-                      aria-label={`Question ${k + 1}${r ? (r.isCorrect ? ', correct' : ', incorrect') : ''}${state.marked.includes(x.id) ? ', marked' : ''}`}
+                      aria-label={`Question ${k + 1}${r ? (r.isCorrect ? ', correct' : ', incorrect') : answered ? ', answered' : ''}${state.marked.includes(x.id) ? ', marked' : ''}`}
                       className={cn(
                         'relative flex items-center justify-center border font-heading lining-nums tabular-nums',
                         cell,
                         r?.isCorrect && 'border-success bg-success text-neutral-100',
                         r && !r.isCorrect && 'border-error bg-error text-neutral-100',
-                        !r && (k === i ? 'border-accent bg-accent-100' : 'border-divider hover:bg-bg'),
-                        r && k === i && 'outline-2 outline-offset-2 outline-accent'
+                        answered && 'border-accent-700 bg-accent-700 text-neutral-100',
+                        !r && !answered && (k === i ? 'border-accent bg-accent-100' : 'border-divider hover:bg-bg'),
+                        (r || answered) && k === i && 'outline-2 outline-offset-2 outline-accent'
                       )}
                     >
                       {k + 1}
@@ -243,6 +249,7 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
               })}
             </ol>
             <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-xs text-neutral-700">
+              <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-accent-700" aria-hidden />{T.legend.answered}</li>
               <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-success" aria-hidden />{T.legend.correct}</li>
               <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-error" aria-hidden />{T.legend.incorrect}</li>
               <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 border border-accent bg-accent-100" aria-hidden />{T.legend.current}</li>
@@ -292,6 +299,27 @@ export function QuestionPlayer({ session }: { session: PracticeSession }) {
       )}
     </div>
   );
+}
+
+/**
+ * Moving to another question: if the student has scrolled past the top of the question, bring it back into view
+ * (below the sticky header) so the new question starts at its first line. Does nothing when the top is already visible.
+ */
+function useKeepQuestionInView(root: React.RefObject<HTMLDivElement | null>, current: number) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const el = root.current;
+    if (!el) return;
+    const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+    const top = el.getBoundingClientRect().top;
+    if (top >= nav) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: window.scrollY + top - nav - 12, behavior: reduce ? 'auto' : 'smooth' });
+  }, [root, current]);
 }
 
 function FinishingLabel() {

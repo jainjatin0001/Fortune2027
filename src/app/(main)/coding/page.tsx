@@ -6,7 +6,6 @@ import { PageHero } from '@/components/site/PageHero';
 import { Plate } from '@/components/site/Plate';
 import { Section } from '@/components/site/Section';
 import { NumberedList } from '@/components/site/NumberedList';
-import { LinkButton } from '@/components/site/LinkButton';
 import { ROUTES, CODING_TRACKS } from '@/constants';
 
 export const metadata: Metadata = pageMetadata({
@@ -26,12 +25,9 @@ export default function CodingPage() {
         title="Learn Python by building things, one to one."
         lead="Live online coding lessons for high school students, from a first program to data science, machine learning and web apps. Every track ends in a project the student can show."
         actions={
-          <>
-            <ContactModalButton preset="advisor" defaultCourse="Coding" variant="sitePrimary" size="siteLg">
-              Book a free trial lesson
-            </ContactModalButton>
-            <LinkButton href={ROUTES.pricing} variant="secondary" size="lg">Plans</LinkButton>
-          </>
+          <ContactModalButton preset="advisor" defaultCourse="Coding" variant="sitePrimary" size="siteLg">
+            Book a free trial lesson
+          </ContactModalButton>
         }
         aside={<Plate label="screenshot · a student's finished project" className="min-h-[300px] lg:min-h-[400px]" />}
       />

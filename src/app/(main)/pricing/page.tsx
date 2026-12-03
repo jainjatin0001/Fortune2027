@@ -33,7 +33,8 @@ export default function PricingPage() {
       </Section>
 
       <Section>
-        <PlanGrid />
+        {/* Booking only: plans open the contact pop-up instead of Stripe checkout */}
+        <PlanGrid bookOnly />
       </Section>
 
       <Section className="pt-20">
