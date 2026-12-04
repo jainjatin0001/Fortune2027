@@ -16,7 +16,7 @@ export async function PATCH(
     const data: Record<string, unknown> = Object.fromEntries(Object.entries(body).filter(([k]) => allowed.includes(k)));
 
     if (typeof data.content === 'string' || typeof data.excerpt === 'string') {
-      const { sanitizeHtml } = await import('@/components/admin/RichEditor/utils/sanitize');
+      const { sanitizeHtmlServer: sanitizeHtml } = await import('@/lib/sanitize-server');
       if (typeof data.content === 'string') data.content = sanitizeHtml(data.content);
       if (typeof data.excerpt === 'string') data.excerpt = sanitizeHtml(data.excerpt);
     }

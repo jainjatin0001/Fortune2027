@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     const existing = await prisma.blogPost.findUnique({ where: { slug } });
     if (existing) return NextResponse.json({ error: 'Slug already in use' }, { status: 409 });
 
-    const { sanitizeHtml } = await import('@/components/admin/RichEditor/utils/sanitize');
+    const { sanitizeHtmlServer: sanitizeHtml } = await import('@/lib/sanitize-server');
     const post = await prisma.blogPost.create({
       data: {
         authorId: admin.id,

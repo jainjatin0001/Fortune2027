@@ -1,7 +1,7 @@
 import 'server-only';
 import katex from 'katex';
 import 'katex/contrib/mhchem'; // \ce{…} chemistry, same as the editor
-import { sanitizeHtml } from '@/components/admin/RichEditor/utils/sanitize';
+import { sanitizeHtmlServer as sanitizeHtml } from '@/lib/sanitize-server';
 
 /**
  * Turns stored blog HTML (RichEditor output) into display-ready HTML, on the server:

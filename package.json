@@ -62,6 +62,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "recharts": "^3.10.1",
+    "sanitize-html": "^2.18.2",
     "stripe": "^22.3.0",
     "svix": "^1.95.2",
     "tailwind-merge": "^3.6.0"
@@ -73,6 +74,7 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
